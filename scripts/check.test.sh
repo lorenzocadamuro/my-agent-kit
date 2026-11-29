@@ -144,6 +144,10 @@ layout_pass() { # <label> <edit command run in the kit>: check.sh passes
 # A skill needs no eval folder; the results of a smoke run never fail a commit.
 layout_pass "a skill with no eval folder and no smoke line" "rm -r evals/scope && perl -ni -e 'print unless m{^scope/a\$}' evals/README.md"
 layout_pass "a smoke run's results folder" "mkdir -p evals/results/2026 && echo x > evals/results/2026/report.html"
+# Hidden folders (an editor's or Claude Code's, often git-ignored) and run output are not cases.
+layout_pass "a hidden folder under evals" "mkdir -p evals/.claude/.cc-writes"
+layout_pass "a hidden folder under a skill's evals" "mkdir -p evals/go/.cache"
+layout_pass "a top-level runs folder" "mkdir -p evals/runs/x && echo x > evals/runs/x/out.json"
 layout_case "missing skill" "echo 'Then run /my:ghost.' >> rules/core.md"
 layout_case "missing file" "echo 'Read \`\${CLAUDE_PLUGIN_ROOT}/rules/nope.md\`.' >> rules/core.md"
 layout_case "dangling relative link" "echo 'See [the lenses](review-lenses.md).' >> rules/core.md"

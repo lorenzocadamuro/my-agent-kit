@@ -80,16 +80,17 @@ layout_checks() {
 
   for d in evals/*/; do
     d="${d%/}"; d="${d#evals/}"
-    [[ "$d" == "results" ]] && continue
+    [[ "$d" == "results" || "$d" == "runs" ]] && continue
     grep -qxF "$d" <<<"$names" || err "orphan eval folder: evals/$d names no skill"
   done
   # The smoke list: the case lines between the smoke markers of evals/README.md and the case folders
-  # (evals/<skill>/<case>/) agree both ways; results/ and runs/ hold run output, not cases.
+  # (evals/<skill>/<case>/) agree both ways; results/ and runs/ hold run output, and hidden folders
+  # (an editor's or Claude Code's) are not cases either.
   listed="$( [[ -f evals/README.md ]] && awk '/^<!-- smoke:end -->/ { s = 0 }
     s && NF && !/^```/ { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); print }
     /^<!-- smoke:start -->/ { s = 1 }' evals/README.md | sort -u || true)"
   cases="$( [[ -d evals ]] && find evals -mindepth 2 -maxdepth 2 -type d | sed 's#^evals/##' |
-    grep -v -E '(^|/)(results|runs)(/|$)' | sort || true)"
+    grep -v -E '(^|/)(results|runs)(/|$)|(^|/)\.' | sort || true)"
   while IFS= read -r c; do
     [[ -z "$c" ]] || grep -qxF "$c" <<<"$listed" || err "case not in smoke list: evals/$c is not listed in evals/README.md § Smoke set"
   done <<<"$cases"

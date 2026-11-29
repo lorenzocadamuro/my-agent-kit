@@ -13,7 +13,7 @@ A skill needs no folder here: only the skills with a smoke case have one.
 
 ## Smoke set
 
-One `<skill>/<case>` line per case, in the code block between the `smoke:start` and `smoke:end` markers. `scripts/check.sh` reads the lines between the markers (the fence lines and blank lines apart) and fails when a case folder under `evals/` is not listed, or when a listed case has no folder. Run output (`results/`, `runs/`) is not a case.
+One `<skill>/<case>` line per case, in the code block between the `smoke:start` and `smoke:end` markers. `scripts/check.sh` reads the lines between the markers (the fence lines and blank lines apart) and fails when a case folder under `evals/` is not listed, or when a listed case has no folder. Run output (`results/`, `runs/`) is not a case, nor is a hidden folder (a name that starts with a dot, such as an editor's or Claude Code's).
 
 <!-- smoke:start -->
 ```text
