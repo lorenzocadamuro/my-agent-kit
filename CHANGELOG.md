@@ -2,6 +2,21 @@
 
 All notable changes to this kit are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [8.4.1] - 2026-11-29
+
+`scripts/check.sh` no longer fails a commit in a checkout whose `evals/` holds a hidden folder or run output.
+
+### Scripts
+
+- `check.sh` I3: the smoke-list check skips hidden folders under `evals/` (a name that starts with a dot, such as the git-ignored `evals/.claude/.cc-writes` that Claude Code creates), and the orphan-folder check skips a top-level `evals/runs/` as it skips `evals/results/`. In 8.4.0 the pre-commit hook failed in a checkout that had either. `check.test.sh` covers a hidden folder at the top, a hidden folder inside a skill's folder, and a top-level `runs/`. `evals/README.md` § Smoke set says hidden folders are not cases.
+- A leftover case folder that holds only an ignored file whose name does not start with a dot still fails the check: `check.sh` reads the working tree, so it cannot tell such a folder from a new case. Delete the folder.
+
+### Smoke set
+
+Measured with one run per case (no rerun), in 434 s, on commit 3c2c1aa; the commit after it changes only this entry and the version, which no grader checks.
+
+Smoke set: 18 of 18, $12.07
+
 ## [8.4.0] - 2026-11-27
 
 The evals become a smoke set that runs once at each release. The kit keeps the 18 cases proven to need their rule, a new case enters only when it fails on the kit without its rule, and a kit change no longer pays for a full suite: the set costs about 8 minutes and $12 per release.
