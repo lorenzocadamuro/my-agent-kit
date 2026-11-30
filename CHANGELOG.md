@@ -2,6 +2,54 @@
 
 All notable changes to this kit are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [8.5.0] - 2026-11-30
+
+The open notes still valid at 8.4.1 are fixed, with nothing that the smoke set pins changed. Most come from the audit of 2026-11-27, which applied `rules/writing-for-agents.md` to every skill; its cause is fixed upstream: the fresh review of `/my:improve run` now checks each changed text against that rule.
+
+### Improve (`improve`, `note`, `log`, `method`, `add-skill`)
+
+- The fresh review of a run also checks each changed text against `rules/writing-for-agents.md`. Step 5.3 goes on only when all three gates pass.
+- Run step 2 reads each round's start, end and verdict from the state files and weighs what a check costs and how often it finds something, before step 3 proposes to keep, merge or remove it. No new signal kind.
+- § Run moves to `skills/improve/improve/run.md`, with a pointer under its old heading; each mode reads only the rules it uses. `digest` stays an accepted argument.
+- `evals/README.md` § A new case: each grader is tried on the note's wrong answer and on a correct answer in other words before the mutant run.
+- `add-skill` writes and runs its smoke case before it adapts the skill, reads the kit at `origin/main`, stops on a text whose license does not allow adapting it, records sources in `THIRD_PARTY_NOTICES.md`, and ends with the closing step.
+- `note`, `log` and `method`: labelled branches with an end, `<n>` defined, `No pending signals` instead of a silent reply, the defined view of entries, every column of the method table, and "change nothing, except a take-back".
+
+### Plan (`scope`, `run`, `profile`)
+
+- `scope` step 1 finds the repository from the ticket's team and paths when a ticket is given. Step 2 reads every ticket the ticket names, with its state; a closed or canceled reason is asked before the worktree opens. Rules to load run on the names the plan will add, and the rules of the user's brief are checked against the code and against each other, before the interview. The research prompts move to `research-agents.md` and `plan-review-agent.md`; the `--dry-run` path is in its arguments row.
+- `run`: the size re-estimate and its drift gate move to step 4, where the triage check's amendments are made; full-triage items carry the plan step's Environment and Pins labels; the triage check opens every cited line, side claims included; the deep-review triggers are defined once in step 7; the ready gate starts the PR review only after every check passes; the stop list names drift over budget; the size track is the S path or the full path, and "lane" means only a parallel lane.
+- `profile`: the refresh steps move to `rules/kit-data.md` § Project profile, with a pointer under the old heading; the build ends by applying the answer, writing the file and running `--record`; a removed source is asked about; the merge-requirements step is gone (scope gathers them per change).
+
+### Review (`review`, `comments`, `learn`, `sync`, `blast-radius`)
+
+- `review`: a clean PR gets only `APPROVE` with "LGTM"; a claim about what users see is checked against the preview, the screenshots or the design, or the verdict says it covers code only and the gate offers the visual check; a PR in a stack names what each PR of the stack owns; `pending` posts the inline comments with no body, and the summary goes to chat; one paged collection of reviews, threads and comments, which `comments` and `learn` use; the watch moves to `watch.md`, unchanged.
+- `comments`: its file is the triage log; "duplicate" means a group triaged in an earlier run; pasted comments end at the drafts.
+- `learn`: one Finish block; the study index's ids are its last column, whatever its header says; every re-run branch ends at Finish.
+- `sync`: `git merge --no-ff --no-commit`, so regenerated files land in the merge commit; each clause sits in the step that does it; its question follows `rules/asking.md`.
+- `blast-radius` ends with the closing step.
+
+### Rules and router
+
+- `rules/core.md` § Starting another kit skill: a skill starts another kit skill, after the user's yes to a follow-up included, by reading its file; `go` and `run` point to it.
+- `rules/asking.md`: each term an intro rests on is said as what it is, with one case; a new feature's flow is played back before the first design question; the bundle question covers a brief from another session, and a cut deliverable gets no option; a deliverable the design made redundant is asked again.
+- `rules/verifying.md`: a guide's examples are tested together, as a reader copies them; a promise of a later check names the step that runs it.
+- `go`: one trigger per branch in its description, step 1's condition in the table, and the question tool to ask which skill.
+
+### Copied texts
+
+- The `Source:` lines leave the loaded text of `unslop`, `wait-what`, `blast-radius` and `rules/writing-for-agents.md` for `THIRD_PARTY_NOTICES.md`. Their bodies stay verbatim, except that `wait-what` no longer sets ASD-STE100 for text written to the user (constitution clause 7). Only their kit-owned lines changed.
+
+### Evals
+
+- No new case: the behaviour changes reachable by a small fixture are listed for later; this release keeps the 18 cases unchanged.
+
+### Smoke set
+
+Measured with one run per case (no rerun), in 383 s, on the staged change of this release before its commit; the commit adds only this section, which no grader checks.
+
+Smoke set: 18 of 18, $11.45
+
 ## [8.4.1] - 2026-11-29
 
 `scripts/check.sh` no longer fails a commit in a checkout whose `evals/` holds a hidden folder or run output.

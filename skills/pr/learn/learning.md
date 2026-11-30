@@ -6,13 +6,12 @@ Use `${CLAUDE_PLUGIN_ROOT}/rules/reviewing.md` to name reasoning moves and the q
 
 ## Rules
 
-- **Paths, under the data root:** readings in `reads/`; study pages, `glossary.md` and the `README.md` index in `study/`; reviewer profiles in `reviewers/`.
-  - Use the file name the user gives, when they give one.
+- **Paths:** under the data root, as `rules/kit-data.md` lays it out; a file name the user gives wins.
 - **Language:** quotes and code stay in the original; file names are in English.
 - **Budget:** layer 0 is at most 150 words; the whole page is at most about 1,800 words.
   - Before opening the page, count the words with `wc -w`, and cut until it fits.
   - Never cut code anchors or weights.
-- **Three layers** (a reading then ends with the review comments overview: `skills/pr/learn/SKILL.md` step 4):
+- **Three layers,** in the order of the page's template:
   - **layer 0:** what the user needs now, in one minute;
   - **layer 1:** the ten-minute read;
   - **layer 2:** optional depth, inside `<details>`.
@@ -24,9 +23,12 @@ Use `${CLAUDE_PLUGIN_ROOT}/rules/reviewing.md` to name reasoning moves and the q
 - **Glossary:**
   - A term already in `study/glossary.md` gets a link, never a second explanation; add only a "Seen in" line to it.
   - Add at most 5 new terms per page, as `### <Term> — <meaning>`, followed by "In general", "In the code", "Seen in".
-- **Memory:** the reading and the study each record what they have covered, so a re-run covers only what is new (see `skills/pr/learn/SKILL.md`).
-- **Finish:**
-  - Present the page (`rules/kit-data.md`: where files go).
-  - Reply in chat in at most 8 lines: the path, layer 0 in brief, and one question that checks the user understood.
-  - Then offer the natural next step: after a reading, `/my:review <n>`; after a study of comments, `/my:comments <n>` when replies are owed. On the user's yes, read `${CLAUDE_PLUGIN_ROOT}/skills/pr/review/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/pr/comments/SKILL.md` and follow it with `<n>`.
-- **Closing step:** follow `rules/learning.md`.
+
+## Finish
+
+Both paths of `SKILL.md` end here, every re-run branch included:
+
+1. Present the page, or the existing pages when nothing new was written (`rules/kit-data.md`: where files go).
+2. Reply in chat in at most 8 lines: the path, layer 0 in brief, and one question that checks the user understood.
+3. Offer the next step: after a reading, going deeper into a part or `/my:review <n>`; after a study of comments, `/my:comments <n>` when replies are owed. On the user's yes to a skill, read `${CLAUDE_PLUGIN_ROOT}/skills/pr/review/SKILL.md` or `${CLAUDE_PLUGIN_ROOT}/skills/pr/comments/SKILL.md` and follow it with `<n>`.
+4. The closing step: `${CLAUDE_PLUGIN_ROOT}/rules/learning.md` § Closing step of every skill.

@@ -17,7 +17,7 @@ Shared by `/my:review`, the plan review of `/my:scope`, the review step of `/my:
 | **Trust boundary**          | Which inputs come from outside? Does any of them reach code that runs with more privilege?                                 | A tool that runs untrusted refs with local credentials |
 | **Rules**                   | Which repository rules apply to what this change does (a rollout, text agents or users read, a schema), not only to its paths? Does it follow each one? | New production behaviour without the gate a rule requires |
 | **Reuse**                   | Does an existing helper or chokepoint already do this?                                                                     | A second implementation that drifts from the first     |
-| **Evidence**                | Which commit and which run produced each number or claim in the description? Is it still true at the head?                 | A description that no longer matches the code          |
+| **Evidence**                | Which commit and which run produced each number or claim in the description? Is it still true at the head? A claim about what users see (a UI change, "matches the design") is checked against the running preview, the PR's screenshots or the design; when none can be checked, the verdict says it covers code only. | A description that no longer matches the code, or a screen that differs from its design |
 | **Overlap**                 | Do open PRs, or the reviewers' own plans, touch the same concept?                                                          | A merge conflict that is really a design conflict      |
 | **Tests**                   | Would each test fail if the fix were reverted? Does it drive the real caller?                                              | A test built on a state the caller never produces      |
 | **Proportionality**         | Does the stated goal need this finding fixed now, or is it a follow-up?                                                    | Perfection the goal does not need                      |
@@ -45,5 +45,5 @@ Turn the lenses into the questions that matter most for this change, none when n
 ## Review depth follows the stakes
 
 - **Every round: a conformance review** of that round's diff against its items and the plan, by a fresh agent, in at most about 400 words. The round that completes a part also reviews the whole part, from its part start (`plan:run` step 7), following its main scenario with the lenses that fit.
-- **At milestones: the project's deep review tool,** named in the project profile. The milestones are before "ready for human review", and when drift exceeds the budget. The bar is passed in as the stop criterion.
+- **At milestones: the project's deep review tool,** named in the project profile. The milestones are those of `/my:run` step 7 (`skills/plan/run/SKILL.md`). The bar is passed in as the stop criterion.
 - **Every finding is labelled** block, ticket or note, by § Grading a finding. Only block findings enter the next round.

@@ -14,7 +14,9 @@ PR: <owner/name#n> · Review date: <date> · Reading time: <~N min>
 
 **In short:** <≤ 40 words>
 
-**How they reason:** <≤ 30 words>
+**How they reason:** <≤ 30 words, named after a lens>
+
+**Negotiable:** <only where the request widens the scope or the criticism is debatable: how to argue for a follow-up>
 
 <details><summary>In the code</summary>
 
@@ -43,7 +45,13 @@ PR: <owner/name#n> · Review date: <date> · Reading time: <~N min>
 
 - <up to 2 moves not already in the index>
 
+### Flow map
+
+<!-- Only when 3 or more comments touch the same flow: at most 6 steps. -->
+
 ### Check yourself
+
+<!-- At most 3 questions. -->
 
 1. <question>
 

@@ -2,10 +2,9 @@
 name: blast-radius
 description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
 disable-model-invocation: true
-when: "\"/my:blast-radius\", \"blast radius of X\", \"what could this break\", reviewing a small diff you don't trust"
+when: "\"/my:blast-radius\", \"what could this break\", reviewing a small diff you don't trust"
 reads: [rules/core.md, rules/learning.md, rules/verifying.md, rules/worker.md, rules/kit-data.md, rules/models.md, skills/writing/unslop/SKILL.md]
 ---
-Source: [pstack](https://github.com/cursor/plugins/tree/41e4009/pstack) `pstack/skills/blast-radius/SKILL.md` at `41e4009`, MIT (`pstack/LICENSE`), below its frontmatter, which read `name: blast-radius`, the description above and `disable-model-invocation: true`; adapted: `arena` is up to 3 fresh agents, `unslop` is the kit's `writing/unslop`, the sentence that starts its agents points to `rules/models.md`, the sentence that justified `arena` ("Different models catch different real bugs") and the companion line about `how` and `why` are gone.
 
 # Blast radius
 
@@ -39,6 +38,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 4. Be honest about each risk. Give it a real chance of happening and a real cost if it does. Keep the risks you confirmed. List the ones you checked and cleared separately. Cite a real `file:line`, a search that finds nothing is still an answer, and never make up a caller or an API.
 5. Prove the one fact. Write a script or test that runs the real code, run it, and paste what happened.
 6. For a big or wide change, start up to 3 fresh agents (model: `rules/models.md`) with the same question and merge their answers.
+7. Closing step from `rules/learning.md`.
 
 ## What to hand back
 
@@ -50,4 +50,4 @@ Step 4 is usually one small script that imports the same library the app ships a
 
 Write it through the kit's `writing/unslop`, cite real code, and strip anything private before it goes anywhere public.
 
-**Reply:** the writeup above, with the one safety fact either proven or marked unproven.
+**Reply:** the writeup above, with the one safety fact either proven or marked unproven, and the pending signals (`rules/learning.md` § Closing step of every skill).

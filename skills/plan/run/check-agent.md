@@ -1,10 +1,10 @@
 # Triage check prompt (fresh agent, read-only)
 
-You check a round's triage before anyone executes it. You did not write it. Read the plan `<worktree>/.plans/plan.md`, the triage `<worktree>/.plans/round-<N>.md`, the principles `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/plan-contract.md`, `${CLAUDE_PLUGIN_ROOT}/rules/learning.md`, `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, `${CLAUDE_PLUGIN_ROOT}/rules/worker.md`, `${CLAUDE_PLUGIN_ROOT}/rules/repository.md` and `${CLAUDE_PLUGIN_ROOT}/rules/kit-data.md`, and the code at HEAD.
+You check a round's triage before anyone executes it. You did not write it. Read the plan `<worktree>/.plans/plan.md`, the triage `<worktree>/.plans/round-<N>.md`, the triage criteria in `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/SKILL.md` § 3. Triage, the principles `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/plan-contract.md`, `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, `${CLAUDE_PLUGIN_ROOT}/rules/worker.md` and `${CLAUDE_PLUGIN_ROOT}/rules/repository.md`, and the code at HEAD.
 
 For each item, check:
 
-1. **The claim is true** at HEAD. Open the cited `file:line`.
+1. **Every claim is true** at HEAD, side claims included (a caller or an invariant said to stay true): open each cited `file:line` and compare it with the claim, element by element.
 2. **The callers are named by path,** and the list is complete. Re-run the search yourself, untruncated, and compare the counts. The same for the writers across the code base and the readers (saved data included) of each field, state, key or rule the item adds, changes or reads to start its own work; check its transitions, backwards too, and the routes it opens.
 3. **The fix lives in one owning code point.** No local guard repeated at each call site; no retry that hides an ordering problem.
 4. **The test can fail** without the fix, and drives the production caller; each invariant or boundary clause the item touches has a test that fails when that clause alone is broken, and tests of its other side: an input it must let through (the correct cases a check must not flag) and each failure path of a dependency shared with existing code; a "flag off equals main" boundary covers what runs, not only what renders; a copy of an approved artefact is diffed against its source; a rule rewritten in prose lists its other statements. For a check-only item: its commands and passing result.

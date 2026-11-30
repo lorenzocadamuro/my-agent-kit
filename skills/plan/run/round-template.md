@@ -8,11 +8,7 @@ Bar: see plan § Bar for done. Act only on items below; anything else is reporte
 
 ## Rules for every item
 
-- Test first; the test must fail without the fix and drive the production caller.
-- One commit per item; the commit message states the item number.
-- Caller audits are untruncated: give the match count and every hit.
-- Stop and report instead of deciding anything that touches the boundary, a repository rule, the plan's decisions, or another person's code.
-- Guides to read before starting: <from project profile, for the touched areas>.
+The executor's rules hold (`${CLAUDE_PLUGIN_ROOT}/skills/plan/run/executor-agent.md` § How and § Stop and report). Guides to read before starting: <from project profile, for the touched areas>.
 
 ## Items
 
@@ -24,7 +20,9 @@ Bar: see plan § Bar for done. Act only on items below; anything else is reporte
 - Files: <in a plan with lanes only: every path the item changes>
 - Lanes: <in a plan with lanes only: the lane of the step it implements or reworks, else a>
 - Change: <what to do, or `none, check only`> (~<n> production lines)
-- Test: <name and what it asserts>
+- Test: <filled as the plan step's label (`skills/plan/scope/plan-template.md` § Parts); a changed existing test also names the input that still fails it>
+- Environment: <filled as the plan step's label>
+- Pins: <filled as the plan step's label>
 - Stop if: <condition>
 
 ### <k>. <a ready step, its bullet line as the plan writes it>

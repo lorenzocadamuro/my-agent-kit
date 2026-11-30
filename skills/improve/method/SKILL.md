@@ -3,16 +3,14 @@ name: method
 description: "Show the decision kinds the kit has learned, and which ones are handed over"
 argument-hint: ""
 disable-model-invocation: true
-when: "\"/my:method\", the decision kinds and which ones are handed over"
-reads: [rules/core.md, rules/learning.md, rules/verifying.md, rules/kit-data.md]
+when: "\"/my:method\""
+reads: [rules/core.md, rules/learning.md, rules/kit-data.md]
 ---
 
 # Method
 
-Read first: `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/learning.md`, `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md` and `${CLAUDE_PLUGIN_ROOT}/rules/kit-data.md`.
+Read first: `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/learning.md` and `${CLAUDE_PLUGIN_ROOT}/rules/kit-data.md`.
 
-How the kit changes: `${CLAUDE_PLUGIN_ROOT}/rules/learning.md` § The kit's improvement loop.
+Show `<data root>/method.md`, handed-over kinds first, each with every column of its table (`rules/kit-data.md` § Method), labels as `rules/core.md` § Language says. Without the file, say that no kind is recorded yet. Change nothing, except a take-back (`rules/learning.md` § The method).
 
-Show `<data root>/method.md`, handed-over kinds first: id, judgement, class, state, matches and the last dates, labels as `rules/core.md` says. Without the file, say that no kind is recorded yet. Change nothing; a take-back the user says afterwards in this session is applied as the method of `rules/learning.md` says.
-
-Reply: the decision kinds, handed-over ones first, each with id, judgement, class, state, matches and the last dates; or that no kind is recorded yet.
+Reply: the kinds, or that none is recorded yet.

@@ -36,4 +36,4 @@ Before it counts:
 - it fails on its mutant, the kit without the skill; when it passes there, delete it: the skill has no case;
 - it passes on the kit with the skill, by the rerun rule of `evals/README.md` § Running;
 - its line is in `evals/README.md` § Smoke set, in the same commit as its folder;
-- each grader fails a wrong answer and passes a correct one in other words (`evals/README.md` § Lessons).
+- each grader was tried before any run and on kept runs (`evals/README.md` § A new case and § Lessons).

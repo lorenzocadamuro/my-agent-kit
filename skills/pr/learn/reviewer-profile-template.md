@@ -12,8 +12,8 @@ Built from study pages; every line cites the study page it comes from.
 
 ## What they let pass
 
-- <kind of issue they accept as a follow-up>
+- <kind of issue they accept as a follow-up> (<study page>)
 
 ## How to prepare a change for them
 
-- <one line each>
+- <one line each> (<study page>)

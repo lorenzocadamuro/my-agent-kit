@@ -4,23 +4,23 @@ You are executing round <N> of a code change. You work alone, in the background.
 
 ## Where
 
-- **Worktree:** `<worktree path>` (in a parallel lane, the lane's). Run every command there (`git -C <path>`, or `cd` first).
-- **Before anything else,** verify: branch `<branch>` (in a parallel lane, `<work branch>-lane-<id>`), HEAD `<sha>`, clean tree. If any differs, stop and report.
+- **Worktree:** `<worktree path>`. Run every command there (`git -C <path>`, or `cd` first).
+- **Before anything else,** verify: branch `<branch>`, HEAD `<sha>`, clean tree. If any differs, stop and report.
 
 ## What
 
-- **Round file:** `<absolute path of .plans/round-<N>.md in the work branch's worktree>` (a lane's worktree has no `.plans/`, which git ignores). Execute its items, in order (in a parallel lane, only items <k, …>). It is your only task list.
+- **Round file:** `<absolute path of .plans/round-<N>.md in the work branch's worktree>`. Execute <its items | items k, …>, in order. It is your only task list.
 - **Plan:** `<absolute path of .plans/plan.md in the work branch's worktree>`. Read it for the boundary, the invariants, the intentional changes and the decisions. Do not redesign.
-- **Guides to read before coding:** <list from the project profile for the touched paths>.
+- **Read before coding:** `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, and the guides <list from the project profile for the touched paths>.
 
 ## How
 
-- **Test first.** Write the test, see it fail, then fix. The test drives the production caller, up to the real consumer (the client that will call it), not a state built by hand. A defect that does not fail every time is captured first (temporary instrumentation, a trace of the failing repetition), before any hypothesis.
+- **Test first,** as `rules/verifying.md` says (a test or a check must be able to fail): write the test, see it fail, then fix.
 - **One commit per item.** Name the item in the message, for example `Round <N> item <k>: <what>`. Commit locally. **Never push.**
 - **A check-only item** (`Change: none, check only`) has no test and no commit: run its commands and report `checked`, with the command and result in the note.
-- **Caller audits are untruncated:** no `head`, and no filter that hides real callers. Report the count and every hit.
+- **Caller audits** are never truncated (`rules/verifying.md`): no `head`, and no filter that hides real callers.
 - **Commands:** targeted tests `<cmd>`, lint `<cmd>`, codegen `<cmd>`. Do not run `<slow suites>` locally.
-- **Progress:** after each item, write `<progress sidecar path>` through a temp file and a rename: `{ "round": <N>, "items": { "done": <done>, "total": <total> }, "updatedAt": "<UTC now>" }`. Write no other state file, and never `method.md`.
+- **Progress:** after each item, write `<progress sidecar path>` through a temp file and a rename: `{ "round": <N>, "items": { "done": <done>, "total": <total> }, "updatedAt": "<UTC now>" }`. It is the only kit file you write: the coordinator writes the state file and `method.md`.
 - **Do the chores yourself:** restart services, clean up containers you started, rerun flaky suites once.
 
 ## Stop and report instead of deciding

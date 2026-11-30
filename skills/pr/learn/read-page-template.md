@@ -14,9 +14,13 @@ PR: <owner/name#n> · Author: <handle> · Head: <sha> · Read on: <date> · Read
 
 ### Before → after
 
+<!-- At most 6 steps; mark the ones that change. -->
+
 1. <step> — <unchanged | changed: how>
 
 ### Reading order
+
+<!-- At most 5 files. -->
 
 1. `<path>` — why: <...> · look for: <...>
 
@@ -26,11 +30,15 @@ PR: <owner/name#n> · Author: <handle> · Head: <sha> · Read on: <date> · Read
 
 ### Questions to keep in mind
 
+<!-- 3–6 open questions from the lenses this PR makes relevant, such as "who else writes this record?" or "what happens on a restart between X and Y?". -->
+
 - <open question from a lens, tied to a file or step>
 
 <details><summary>Layer 2: go deeper</summary>
 
 ### <Area>
+
+<!-- One section per area, with one snippet. -->
 
 <explanation> · `<path>` · `<function>`
 

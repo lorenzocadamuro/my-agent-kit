@@ -1,10 +1,13 @@
 # Third-party notices
 
-The kit copies texts from two projects under the MIT License. Each copied file names its source on its first line after the frontmatter.
+The kit copies texts from two projects under the MIT License. The copied files carry no source line, since an agent loads them: each one's source, commit, license, original frontmatter and adaptations are recorded here.
 
 ## pstack
 
-Source: [cursor/plugins](https://github.com/cursor/plugins/tree/41e4009/pstack), folder `pstack/`, at `41e4009`. Copied: `pstack/skills/unslop/SKILL.md` as `skills/writing/unslop/SKILL.md`, and `pstack/skills/blast-radius/SKILL.md`, adapted, as `skills/pr/blast-radius/SKILL.md`.
+Source: [cursor/plugins](https://github.com/cursor/plugins/tree/41e4009/pstack), folder `pstack/`, at `41e4009`, MIT (`pstack/LICENSE`). Copied:
+
+- `pstack/skills/unslop/SKILL.md` as `skills/writing/unslop/SKILL.md`, verbatim below its frontmatter, which read `name: unslop`, `description: Cut AI tells from any writing.`, `disable-model-invocation: true`. The kit added the `when` and `reads` fields.
+- `pstack/skills/blast-radius/SKILL.md` as `skills/pr/blast-radius/SKILL.md`, below its frontmatter, which read `name: blast-radius`, the description the kit keeps and `disable-model-invocation: true`. Adapted: `arena` is up to 3 fresh agents, `unslop` is the kit's `writing/unslop`, the sentence that starts its agents points to `rules/models.md`, the sentence that justified `arena` ("Different models catch different real bugs") and the companion line about `how` and `why` are gone. The kit added the `when` and `reads` fields, the "Read first:" line, step 7 (the closing step of `rules/learning.md`) and the pending signals in the Reply line.
 
 ```
 MIT License
@@ -32,7 +35,10 @@ SOFTWARE.
 
 ## mattpocock/skills
 
-Source: [mattpocock/skills](https://github.com/mattpocock/skills/tree/6f7f783) at `6f7f783`. Copied: `skills/productivity/wait-what/SKILL.md` as `skills/writing/wait-what/SKILL.md`, and `skills/productivity/writing-for-agents/SKILL.md` with its `SKILL-MECHANICS.md` as `rules/writing-for-agents.md`.
+Source: [mattpocock/skills](https://github.com/mattpocock/skills/tree/6f7f783) at `6f7f783`, MIT. Copied:
+
+- `skills/productivity/wait-what/SKILL.md` as `skills/writing/wait-what/SKILL.md`, below its frontmatter, which read `name: wait-what`, the description the kit keeps and `disable-model-invocation: true`. The kit added the `when` and `reads` fields and two lines: the "Read first:" line and the line on the glossary `/my:learn` keeps. Removed: the clause "talk in ASD-STE100 Simplified Technical English" of the re-pitch line, because the constitution (clause 7) leaves the language and the form of text written to the user to the user.
+- `skills/productivity/writing-for-agents/SKILL.md` and its `SKILL-MECHANICS.md` as `rules/writing-for-agents.md`, verbatim one after the other; the first one's frontmatter read `name: writing-for-agents` and `description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.`; the links between the two files point inside this file.
 
 ```
 MIT License

@@ -2,10 +2,9 @@
 name: unslop
 description: "Cut AI tells from any writing."
 disable-model-invocation: true
-when: "\"/my:unslop\", \"unslop this\", \"cut the AI tells\"; the kit also applies it to its own replies (`rules/core.md`: language)"
+when: "\"/my:unslop\", \"cut the AI tells\"; the kit also applies it to its own replies (`rules/core.md`: language)"
 reads: []
 ---
-Source: [pstack](https://github.com/cursor/plugins/tree/41e4009/pstack) `pstack/skills/unslop/SKILL.md` at `41e4009`, MIT (`pstack/LICENSE`), verbatim below its frontmatter, which read `name: unslop`, `description: Cut AI tells from any writing.`, `disable-model-invocation: true`.
 
 # Unslop
 

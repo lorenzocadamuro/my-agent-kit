@@ -24,7 +24,19 @@ Personal and employer-specific material lives outside this repository, in the da
 
 Template: [skills/plan/profile/profile-template.md](../skills/plan/profile/profile-template.md). Its file is `projects/<owner>-<repo>.md`, the same slug as the state file's name (`acme-web` for `acme/web`).
 
-`/my:scope` creates the profile on first use. It reads the repository's agent instructions (`CLAUDE.md`, `AGENTS.md`), contributing guides, CI workflows and skills, then asks the user to confirm it. A skill that finds a profile wrong records a signal, and `/my:improve run` can correct it. The exception: the facts its recorded sources state refresh at the start of `/my:scope`, `/my:run`, `/my:review` and `/my:sync` (`skills/plan/profile/SKILL.md` § Keeping it current).
+`/my:scope` creates the profile on first use. It reads the repository's agent instructions (`CLAUDE.md`, `AGENTS.md`), contributing guides, CI workflows and skills, then asks the user to confirm it. A skill that finds a profile wrong records a signal, and `/my:improve run` can correct it. The exception: the facts its recorded sources state refresh at the start of `/my:scope`, `/my:run`, `/my:review` and `/my:sync`, as below.
+
+### Keeping it current
+
+At the start of `/my:scope`, `/my:run`, `/my:review` and `/my:sync`, once the profile is loaded:
+
+1. Run `${CLAUDE_PLUGIN_ROOT}/scripts/profile-fresh.sh <profile> <repository>`. When it prints `no default-branch ref: <ref>`, it compared nothing: tell the user in one sentence.
+2. For each `changed: <path>`, read the source and update the facts of the profile it states (a command, a rule, a guide), each with a one-line report: `profile: <fact> is now <value> (from <source>)`.
+3. For each `removed: <path>`, ask whether to drop the facts the profile took from it and its line in the Sources section.
+4. A fact marked `(user)`, and every fact of a profile whose Sources section says it was recorded from a profile without marks, changes only after the user's yes: ask, with the old and the new value, and keep the old one until then.
+5. Once every question of steps 3 and 4 has its answer, run it again with `--record`, so the hashes match what the profile now says. In a run that cannot ask such a question, do not record, and say so.
+
+No source changed: say nothing.
 
 ## Reviewer profile
 

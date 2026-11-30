@@ -27,6 +27,10 @@ These principles serve [CONSTITUTION.md](../CONSTITUTION.md). Where they disagre
 
 - **A question, a request to explain or a correction from the user** ends with a judgement: does the exchange point to a kit fix? If it does, the reply proposes a note in the same conversation (its skill and what happened, in one line) and asks whether to save it; the note is saved, through `${CLAUDE_PLUGIN_ROOT}/skills/improve/note/SKILL.md`, only on the user's yes. An answer like "I don't understand" to a question the kit asked is a request to explain, and points to a kit fix: the question did not show what it named. The reply then only explains and asks nothing, a note included ([asking.md](asking.md) § When the user dismisses the questions or asks back); once the user says it is clear, the reply asks the question again and, in the same batch, a second question that proposes the note (save it or not). A dismissed batch or a free answer that holds a doubt is not this trigger: the reply explains the same way and records the signal ([asking.md](asking.md) § After the answer), and the judgement above still decides whether to propose a note. Work the kit does alone never stops for a note: its signals wait for the end report ([learning.md](learning.md) § Closing step of every skill).
 
+## Starting another kit skill
+
+- **To start another kit skill,** the user's yes to a follow-up included, read its file (`${CLAUDE_PLUGIN_ROOT}/<file>`, the file `${CLAUDE_PLUGIN_ROOT}/skills/go/index.md` lists for it) and follow it in this session, with the request as its arguments. Every kit skill but `/my:go` is user-invoked, and the Skill tool refuses those. Give the user a command to type only when the file cannot be read.
+
 ## Language
 
 - **Working texts are in English:** skills, prompts for other agents, plans and `.plans/` files, hand-off files, commit messages, comment and reply drafts (`unslop` applies to these, below), and the band's states, reasons, short titles and step labels (the kit's vocabulary).

@@ -1,5 +1,3 @@
-Source: [mattpocock/skills](https://github.com/mattpocock/skills/tree/6f7f783) `mattpocock/skills/skills/productivity/writing-for-agents/SKILL.md` and `SKILL-MECHANICS.md` at `6f7f783`, MIT, verbatim one after the other; the first one's frontmatter read `name: writing-for-agents` and `description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.`; the links between the two files point inside this file.
-
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](#skill-mechanics) for frontmatter, invocation choice, and router skills.

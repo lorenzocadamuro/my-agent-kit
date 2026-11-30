@@ -59,7 +59,7 @@ Only for a behaviour a small fixture can reach. Otherwise there is no case: a sc
 
 The mutant is the kit's text without the behaviour: for a new rule, the text before the change; for an existing rule, the text with the rule removed from every place that states it.
 
-1. Write the case.
+1. Write the case. Before any run, try each grader, with the harness's flags (§ Lessons, last bullet), on the note's wrong answer and on one correct answer in other words that you write: go on only when it fails the first and passes the second.
 2. Run it on the mutant. Keep it only if it ran and failed there (§ Running says what counts as a run); if it passes, delete it and let the review check the wording.
 3. Run it on the changed text, by the rerun rule.
 4. Add its line to § Smoke set, in the same commit as its folder: `scripts/check.sh` fails without it.

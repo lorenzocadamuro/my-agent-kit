@@ -12,7 +12,7 @@ An agent the kit starts runs on the session's model unless this table names anot
 | Round review | `plan:run` step 7 | session model | a guard: what it misses is pushed silently | — |
 | Deep review (the outer agent) | `plan:run` step 7 | session model | the repository's own tool picks the models of the agents it starts; the kit does not set them | — |
 | `pr:review` agents | `pr:review` step 3 | session model | they judge the PR | — |
-| `improve run` review | `improve` § Run, step 6 | session model | it judges a change to the kit | — |
+| `improve run` review | `improve` `run.md`, step 6 | session model | it judges a change to the kit | — |
 | Any other agent the coordinator starts | — | session model | the default | — |
 
 ## Rules

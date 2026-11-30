@@ -1,6 +1,6 @@
 # Project profile: <owner/name>
 
-Confirmed by the user on <date>. Correct it through `/my:improve` when it is wrong; the facts its sources state also refresh at the start of `/my:scope`, `/my:run`, `/my:review` and `/my:sync` (`skills/plan/profile/SKILL.md` § Keeping it current). A fact the user answered ends with `(user)`.
+Confirmed by the user on <date>. Correct it through `/my:improve` when it is wrong; the facts its sources state also refresh on their own (`rules/kit-data.md` § Project profile). A fact the user answered ends with `(user)`.
 
 ## Repository
 

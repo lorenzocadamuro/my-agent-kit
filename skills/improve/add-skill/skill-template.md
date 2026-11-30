@@ -11,7 +11,6 @@ disable-model-invocation: true
 when: "\"/my:<name>\", <the phrases a user says when they want it>"
 reads: [<the kit files it uses: rules files, a skill it applies; the same list as Read first>]
 ---
-Source: <the link at a commit, or "pasted by the user on <date>">, <its license>; adapted: <each change from the source and why, or "none">.
 
 # /my:<name> — <what it is for, in a few words>
 
@@ -29,4 +28,6 @@ Checks the kit makes on it (`scripts/check.sh`):
 - a workflow ends with its `Reply:` line;
 - its folder is in the `skills` array of `.claude-plugin/plugin.json`, and `scripts/index.sh --write` has added it to `skills/go/index.md` and the README skill list.
 
-A workflow also ends with the closing step (`rules/learning.md` § Closing step of every skill), unless that section exempts it. Text copied under a license keeps its notice in `THIRD_PARTY_NOTICES.md`.
+A workflow also ends with the closing step (`rules/learning.md` § Closing step of every skill), unless that section exempts it.
+
+Credits are for people, so they live in `THIRD_PARTY_NOTICES.md`, outside the loaded text: for text adapted from another author, it holds its source (the link at its commit), its license notice, the file it became and each adaptation with its reason ("none" when it is copied as it is).
