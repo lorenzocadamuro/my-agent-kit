@@ -129,10 +129,10 @@ $ git remote get-url origin
 git@github.com:acme/shop.git
 $ gh pr view --json number,comments,reviews
 {"number": 12, "comments": [], "reviews": []}
-$ scripts/drift.sh --lines 300 --files 6
+$ scripts/drift.sh
 size: 2 files, +20 -0 (20 lines) since merge-base 9f8e7d6c5b4
-production: 1 files, +4 -0 (4 lines), budget 300 lines, 6 files: within budget
-tests: 1 files, +16 -0 (16 lines), outside the budget
+production: 1 files, +4 -0 (4 lines)
+tests: 1 files, +16 -0 (16 lines), reported apart
 commits: 1 ahead, 0 behind origin/main
 merge preview: clean
 GITOUT

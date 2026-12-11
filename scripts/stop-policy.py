@@ -5,8 +5,6 @@ Input: a JSON object of facts, from a file or `-` for stdin. A fact left out did
   gate               a gate the plan or rules/core.md names, reached: its name ("Plan approval"), or
                      {"name": …, "kind": "K12", "handedOver": true} when the method may decide its kind
   gateAnswer         "go on" or "end": the user's answer to that gate
-  driftOverBudget    step 2's drift gate: true, or {"kind": "K127", "handedOver": true}
-  driftAnswer        "go on" or "end": the user's answer to drift over budget (a gateAnswer does not clear it)
   decisions          every decision taken alone in the round, from the summary:
                      [{"kind": "K7", "flag": "none", "handedOver": false, "answered": false}];
                      flag is none, boundary, rule, other's code or relaxed check (a relaxed check or
@@ -14,7 +12,7 @@ Input: a JSON object of facts, from a file or `-` for stdin. A fact left out did
   verificationFailed, conflictsWithMain, laneConflict, redCiAtStart, readyForReview,
   pushRejected, pushDisabled, executorStopped, laneMergeFailed   true or false
   newComments        PR comments not covered by the source;  openQuestions  questions still open
-  toPublish          what waits to be published (the draft-PR question, replies, ticket changes)
+  toPublish          what waits to be published (replies, ticket changes)
   consecutiveRounds  rounds this run has done in a row
 Output: `stop: <reason>` at the first entry of the stop list that holds, else `go: round succeeded`,
 each followed by the decisions taken alone. A decision stops only when it is flagged and its kind is
@@ -27,7 +25,7 @@ import json, sys
 BOOLS = {"verificationFailed", "conflictsWithMain", "laneConflict", "redCiAtStart",
          "readyForReview", "pushRejected", "pushDisabled", "executorStopped", "laneMergeFailed"}
 INTS = {"newComments", "openQuestions", "consecutiveRounds"}
-OTHER = {"gate", "gateAnswer", "driftOverBudget", "driftAnswer", "decisions", "toPublish"}
+OTHER = {"gate", "gateAnswer", "decisions", "toPublish"}
 FLAGS = {"none", "boundary", "rule", "other's code", "relaxed check"}
 NEVER_HANDED_OVER = {"boundary", "rule", "other's code"}
 ROUND_CAP = 5
@@ -46,23 +44,20 @@ def decide(f):
             needed = needed or f"stop: Decision needed ({flag})"
         else:
             alone.append(f"decided alone ({d.get('kind', '?')}, flag none)")
-    gate, drift = f.get("gate"), f.get("driftOverBudget")
-    for g, answer in ((gate, f.get("gateAnswer")), (drift, f.get("driftAnswer"))):
-        if isinstance(g, dict) and g.get("handedOver") and not answer:  # an answered gate is the user's
-            alone.append(f"decided alone (handed over: {g.get('kind', '?')})")
-    return reason(f, gate, drift, needed) + "".join(f"; {a}" for a in alone)
+    gate = f.get("gate")
+    if isinstance(gate, dict) and gate.get("handedOver") and not f.get("gateAnswer"):  # an answered gate is the user's
+        alone.append(f"decided alone (handed over: {gate.get('kind', '?')})")
+    return reason(f, gate, needed) + "".join(f"; {a}" for a in alone)
 
 
-def reason(f, gate, drift, needed):
-    answered, drift_answered = f.get("gateAnswer"), f.get("driftAnswer")
-    if "end" in (answered, drift_answered):
+def reason(f, gate, needed):
+    answered = f.get("gateAnswer")
+    if answered == "end":
         return "stop: Run ended by the answer"
-    # 1. A gate the plan or rules/core.md names (drift over budget is step 2's), and any decision for the
+    # 1. A gate the plan or rules/core.md names, and any decision for the
     #    user, unless the method lets the run decide its kind alone: then it is decided and listed.
     if gate and answered != "go on" and not (isinstance(gate, dict) and gate.get("handedOver")):
         return f"stop: {gate['name'] if isinstance(gate, dict) else gate}"
-    if drift and drift_answered != "go on" and not (isinstance(drift, dict) and drift.get("handedOver")):
-        return "stop: Drift over budget"
     if needed:
         return needed
     # 2. Failed verification.
@@ -110,7 +105,7 @@ def check(f):
             return f"{k} must be true or false"
         if k in INTS and (isinstance(v, bool) or not isinstance(v, int)):
             return f"{k} must be a number"
-        if k in ("gateAnswer", "driftAnswer") and v not in ("go on", "end"):
+        if k == "gateAnswer" and v not in ("go on", "end"):
             return f"{k} must be \"go on\" or \"end\""
         if k == "decisions" and not (isinstance(v, list) and all(isinstance(d, dict) for d in v)):
             return "decisions must be a list of objects"
@@ -120,8 +115,6 @@ def check(f):
                     return f"unknown flag {d.get('flag')!r}: flags are " + ", ".join(sorted(FLAGS))
         if k == "gate" and v is not None and not (isinstance(v, str) or isinstance(v, dict) and isinstance(v.get("name"), str)):
             return "gate must be a gate's name, or an object with its name"
-        if k == "driftOverBudget" and not isinstance(v, (bool, dict)):
-            return "driftOverBudget must be true, false or an object"
         if k not in BOOLS | INTS | OTHER:
             return f"unknown fact {k}"
     return None

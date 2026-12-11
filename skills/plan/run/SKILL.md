@@ -45,9 +45,8 @@ At the end of a round or a run, set `state`: `done` when the bar is met and the 
 
 - A linked worktree on the change's branch, or what the profile names instead (`rules/repository.md`: always in a worktree), with a clean tree.
 - Record HEAD, and whether it equals its upstream.
-- Run `${CLAUDE_PLUGIN_ROOT}/scripts/drift.sh --lines <budget> --files <budget>`, with the budgets taken from the plan (production code: `rules/plan-contract.md`, size budget), and `--tests <pathspecs>` when the profile names test paths.
+- Run `${CLAUDE_PLUGIN_ROOT}/scripts/drift.sh`, with `--tests <pathspecs>` when the profile names test paths: it prints the change's size (production code and tests apart), its distance from main and a conflict preview. The size goes in the round's line (step 9) and stops nothing.
 - **If main moved and the preview shows conflicts,** ask whether to run `/my:sync` first; on the user's yes, start it (`rules/core.md` § Starting another kit skill).
-- **If drift is over budget,** that is a gate: split, accept with a reason, or cut scope.
 
 ### 3. Triage
 
@@ -66,7 +65,6 @@ Write `.plans/round-<N>.md` from `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/round-te
 
 - **Verify every claim in "Not this round" and in rows carried from earlier rounds** against the code at HEAD; a claim about an outside source (a comment, a ticket, a doc) is quoted from it as read now, or marked unverified.
 - **Plan order:** a round that takes a later part before the next unfinished one says why in its trigger; "next round" is not a reason.
-- **Estimate the production lines** each item adds (tests apart; a ready step's `Estimate:`). When the drift so far plus the estimate passes the plan's split trigger, step 2's drift gate comes now, before executing, unless step 2 already asked it this round and the estimate has not grown since.
 - **Write the stop conditions.** They use the plan's "every round" checks; the "once, at the end" proof belongs to the ready-for-review gate. A check copied from the plan or the profile keeps its baseline (`rules/verifying.md`: measure the baseline).
 
 Items outside the plan's scope, and findings labelled "ticket", go to "Not this round", with ticket text and no fix. An item whose only fix crosses the boundary or a repository rule is a gate: ask before executing.
@@ -75,7 +73,7 @@ Items outside the plan's scope, and findings labelled "ticket", go to "Not this 
 
 The check runs on the items step 3 triaged in full, and the round file says `Triage check: run`. The S path skips it and writes `Triage check: skipped (size S)`; a round whose items are all `Ready from plan` writes `Triage check: skipped (ready steps)` and starts no agent here. A round of an M or L plan that looks small still gets it for its other items. An item added to a round in progress (the user's request, a finding, a message to the executor) goes into the round file first and, outside the S path, passes this check before it runs. Run a fresh agent with [check-agent.md](check-agent.md) (model: `rules/models.md`), its prompt naming the items to check and saying to skip those marked `Ready from plan`. Anything that needs the user becomes a gate question.
 
-Fold each fix the check asks for into its item in the round file, and rewrite that item's estimate. When the drift so far plus the round's new sum passes the plan's split trigger and the sum grew, ask step 2's drift gate before step 5.
+Fold each fix the check asks for into its item in the round file.
 
 ### 5. Execute
 
@@ -102,7 +100,7 @@ When the round's verification needs a manual check in the browser, follow the pr
 ### 7. Review
 
 - **Every round,** a fresh agent runs [reviewer-agent.md](reviewer-agent.md) on `<round start>..HEAD`, against the round's items and the plan (model: `rules/models.md`). When a part that `state-steps.sh` shows done after step 6 was not done at the round's start, the prompt adds: `This round closes Part <X>: also follow its main scenario end to end, with the lenses that fit. Its work starts at <part start>.` The part start is the `Start:` HEAD of the earliest round file whose `Trigger:` names that part, else the `Start:` HEAD of the earliest round file. Other rounds' prompts name none of these.
-- **The deep review** is the profile's deep review tool, run through a background agent (model: `rules/models.md`) with the plan's bar as the stop criterion, at most once per round. It runs in a round whose drift is over budget, in a round that closes a part (the condition above) when `--deep` is set, and at the ready-for-review gate ([ready-gate.md](ready-gate.md) step 2).
+- **The deep review** is the profile's deep review tool, run through a background agent (model: `rules/models.md`) with the plan's bar as the stop criterion, at most once per round. It runs in a round that closes a part (the condition above) when `--deep` is set, and at the ready-for-review gate ([ready-gate.md](ready-gate.md) step 2).
 - **Write `.plans/round-<N>-review.md`:** the verdict against the bar, the line per round item, then the findings under **Block**, **Ticket** and **Note**.
 - **Sort the findings:**
   - **block** → next round's items;
@@ -113,11 +111,11 @@ When the round's verification needs a manual check in the browser, follow the pr
 ### 8. Push
 
 - If verification passed, step 7's review ran, and `--no-push` is not set, run `git push`, fast-forward only.
-- **No PR yet:** the first push asks once whether to open a **draft** PR, because that is published text. Build its body with the profile's PR description tool when there is one, and paste it in chat with the question.
+- **No PR yet:** the first push that passed these checks opens a **draft** PR on its own: the user's standing yes, because a draft only starts CI and shares the branch, and only the user marks it ready. Build its body with the profile's PR description tool when there is one, open the PR, and paste its link, title and text in chat. A repository whose profile says it has no PR flow gets the push only, and `--no-push` opens none. A later round leaves the text as it is: updating it is the ready-for-review gate's question (step 10).
 
 ### 9. Report
 
-One line, as § Run says. The signals, the desktop notification and the full summary wait for the end of the run.
+One line, as § Run says, with the `production:` line of `drift.sh` run again at HEAD. The signals, the desktop notification and the full summary wait for the end of the run.
 
 ### 10. Ready-for-review gate
 
@@ -129,17 +127,17 @@ Follow `rules/learning.md`.
 
 ## Run
 
-The run repeats steps 1–9 without the user, round after round. Each round reports one line (`Round N: k done · verdict · next`); the full summary comes at the end.
+The run repeats steps 1–9 without the user, round after round. Each round reports one line (`Round N: k done · verdict · production +a −d lines · next`); the full summary comes at the end.
 
 - **A round succeeds** when verification passed, the push is done or disabled, and no question is open.
 - **After a round that succeeds,** start the next one at once. The source of a round without one of its own: the open block findings in the last `.plans/round-<N>-review.md` first, then the next unfinished part in plan order. Finishing a part does not stop the run, unless the plan puts a gate there.
 - **Stop the run** at the first of the entries below. `${CLAUDE_PLUGIN_ROOT}/scripts/stop-policy.py` decides it: give it the round's facts as JSON (its header names each fact), with every decision the summary lists as taken alone (its kind, its flag, whether its kind is handed over, whether the user already answered it), and it prints `stop` with the entry that holds, or `go`, then the decisions taken alone:
-  - a gate the plan or `rules/core.md` names, drift over budget (the gate of steps 2–4), and any decision for the user (boundary, a repository rule, someone else's code), unless the method lets you decide it alone (`rules/learning.md`: the method): then decide it and list it;
+  - a gate the plan or `rules/core.md` names, and any decision for the user (boundary, a repository rule, someone else's code), unless the method lets you decide it alone (`rules/learning.md`: the method): then decide it and list it;
   - failed verification;
   - conflicts with main, or between lanes (`rules/parallel.md`);
   - new PR comments not covered by the source (suggest `/my:comments`);
   - red CI known at round start;
-  - anything to publish: the first push's draft-PR question, replies, ticket changes;
+  - anything to publish: replies, ticket changes;
   - the ready-for-review gate (step 10 runs, its questions are the stop);
   - 5 consecutive rounds;
   - any other round that does not succeed (a rejected push, an executor that stopped).

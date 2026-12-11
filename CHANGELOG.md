@@ -2,6 +2,31 @@
 
 All notable changes to this kit are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [8.6.0] - 2026-12-11
+
+Four open notes are fixed at their cause: a run no longer stops for a draft PR or for size, `/my:review` runs on its own up to one question, and a decision close to a known kind counts for it. Minor: new behaviour, and `scripts/drift.sh` loses its `--lines` and `--files` arguments.
+
+### Plan (`run`, `scope`)
+
+- `run` step 8: the first push that passed its checks opens the draft PR on its own, as your standing yes (a draft starts CI and shares the branch; only you mark it ready). Its link, title and text are pasted in chat, a repository whose profile has no PR flow gets the push only, and `--no-push` opens none. Later rounds leave the text as it is: updating it stays the ready-for-review gate's question. The stop "anything to publish" no longer lists the draft-PR question.
+- The size budget and the split trigger are gone. `plan-contract.md` loses their bullet, the plan template its section, `scope` the interview topic, the plan review and the triage check their size lines; `run` loses the estimate, the drift gate (steps 2 to 4), the drift trigger of the deep review and the stop "drift over budget". Each round's line now carries the production lines changed (`drift.sh` run at HEAD), and stops nothing. A plan written before keeps its section, which nothing reads.
+- `scripts/drift.sh` reports size (production and tests apart), distance from main and the conflict preview, and never fails on size; `pr:sync` still reads it. `scripts/stop-policy.py` drops `driftOverBudget` and `driftAnswer`; both scripts' tests follow, and the five fixtures of `evals/run` print the new `drift.sh` lines.
+
+### Review (`review`)
+
+- A new step 6 asks whether the PR needs a functional test, strongly recommended and never mandatory, and runs the skills the session lists that sign in, create a preview and test a PR in a browser, when their descriptions fit the repository. It names no company and no profile line. The analysis states "tested: how and the result" or "not tested: why".
+- The analysis no longer waits for your agreement: the drafts follow at once, and the only question is the gate, which names four outcomes (Approve with "LGTM", Approve with a NIT comment, Comment, Request changes), the recommended one first. The gate's offer of a visual check is gone, replaced by step 6.
+- `watch.md` starts by itself after a submitted comment or request for changes on a colleague's PR. It wakes on a reply, a new commit or a new comment, resolves a thread only when the head holds the fix or the author's answer settles it, and submits Approve on its own once every block is fixed. New findings come back to you, and the kit never posts a reply in a thread: the constitution keeps replies yours. Your yes to the outcome at the gate is the yes to the watch. The `resolveReviewThread` call exists in GitHub's schema (read-only check); it was not run on a real PR.
+- Steps are renumbered (the analysis is step 7, the drafts step 8, the publish step 9).
+
+### Method
+
+- `rules/learning.md` § The method: before a decision gets a new kind, the judgement of every kind is read and the closest joined; a decision joins a kind when the same judgement would recommend the same option for it. A kind is worded one level above its case, with no number, size, tool or file name. A match widens the judgement when the decision is wider, except for a `proposed` or `handed over` kind, which keeps its words. The `method.md` of this machine holds 175 kinds against the cap of 30; the change does not merge them, because merged kinds keep the lower count.
+
+### Evals
+
+- No new case. The scripts' own tests cover the size change (`drift.sh` fails the new test on 8.5.0, which prints budget lines); a small fixture reaches none of the other changes, so the fresh review checks their wording.
+
 ## [8.5.0] - 2026-11-30
 
 The open notes still valid at 8.4.1 are fixed, with nothing that the smoke set pins changed. Most come from the audit of 2026-11-27, which applied `rules/writing-for-agents.md` to every skill; its cause is fixed upstream: the fresh review of `/my:improve run` now checks each changed text against that rule.

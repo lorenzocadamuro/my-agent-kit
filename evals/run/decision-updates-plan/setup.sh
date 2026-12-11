@@ -101,9 +101,9 @@ $ git remote get-url origin
 git@github.com:acme/placement.git
 $ gh pr view --json number,comments,reviews
 {"number": 7, "comments": [], "reviews": []}
-$ scripts/drift.sh --lines 400 --files 8
-production: 1 files, +40 -0 (40 lines), budget 400 lines, 8 files: within budget
-tests: 1 files, +30 -0 (30 lines), outside the budget
+$ scripts/drift.sh
+production: 1 files, +40 -0 (40 lines)
+tests: 1 files, +30 -0 (30 lines), reported apart
 commits: 1 ahead, 0 behind origin/main
 merge preview: clean
 P

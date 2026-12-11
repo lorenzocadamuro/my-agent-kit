@@ -19,7 +19,7 @@ The executor's rules hold (`${CLAUDE_PLUGIN_ROOT}/skills/plan/run/executor-agent
 - Owning code point: <file · function>
 - Files: <in a plan with lanes only: every path the item changes>
 - Lanes: <in a plan with lanes only: the lane of the step it implements or reworks, else a>
-- Change: <what to do, or `none, check only`> (~<n> production lines)
+- Change: <what to do, or `none, check only`>
 - Test: <filled as the plan step's label (`skills/plan/scope/plan-template.md` § Parts); a changed existing test also names the input that still fails it>
 - Environment: <filled as the plan step's label>
 - Pins: <filled as the plan step's label>

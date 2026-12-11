@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tests drift.sh: the line and file budgets count production code only; test changes are reported
-# apart and never put a change over budget; --tests replaces the default test paths; excludes still apply.
+# Tests drift.sh: production code and test changes are reported apart; --tests replaces the default
+# test paths; excludes still apply.
 # Usage: bash scripts/drift.test.sh
 set -uo pipefail
 
@@ -41,30 +41,26 @@ check() { # <description> <expected regex> <drift.sh arguments…>
   fi
 }
 
-check "a budget between production and total lines is within budget" \
-  '^drift: within budget$' --lines 50
 check "test lines and files are reported apart" \
-  '^tests: 2 files, \+60 -0 \(60 lines\)' --lines 50
+  '^tests: 2 files, \+60 -0 \(60 lines\), reported apart$'
 check "production lines and files are reported" \
-  '^production: 2 files, \+25 -0 \(25 lines\)' --lines 50
+  '^production: 2 files, \+25 -0 \(25 lines\)$'
 check "the total size line stays" \
-  '^size: 4 files, \+85 -0 \(85 lines\) since merge-base' --lines 50
-check "a file budget counts production files only" \
-  '^drift: within budget$' --files 2
-check "a production-only overrun is over budget" \
-  '^DRIFT: over budget$' --lines 20
+  '^size: 4 files, \+85 -0 \(85 lines\) since merge-base'
 check "--tests replaces the default test paths" \
-  '^production: 3 files, \+70 -0 \(70 lines\)' --lines 50 --tests ':(glob)qa/**'
-check "--tests changes the verdict" \
-  '^DRIFT: over budget$' --lines 50 --tests ':(glob)qa/**'
+  '^production: 3 files, \+70 -0 \(70 lines\)$' --tests ':(glob)qa/**'
 check "excludes after -- still remove paths" \
-  '^drift: within budget$' --lines 5 -- ':!src/**' ':!qa/**'
+  '^production: 0 files, \+0 -0 \(0 lines\)$' -- ':!src/**' ':!qa/**'
+check "the commit distance is reported" \
+  '^commits: 1 ahead, 0 behind origin/main$'
+whole="$(bash "$root/scripts/drift.sh" 2>&1)"
+if grep -qiE 'budget|DRIFT' <<<"$whole"; then echo "FAIL: drift.sh prints a budget or a drift verdict" >&2; fail=1; else echo "ok: no budget or drift verdict is printed"; fi
 
 # A file moved from production into a test folder is a rename: one test file, no lines.
 git mv README tests/README && git commit -q -m move
 check "a file moved into tests counts as a test file" \
-  '^tests: 3 files, \+60 -0 \(60 lines\)' --lines 50
+  '^tests: 3 files, \+60 -0 \(60 lines\)'
 check "a move leaves the production count as it was" \
-  '^production: 2 files, \+25 -0 \(25 lines\)' --lines 50
+  '^production: 2 files, \+25 -0 \(25 lines\)$'
 
 exit "$fail"

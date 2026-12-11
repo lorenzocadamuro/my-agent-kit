@@ -15,7 +15,6 @@ For each item, check:
 Also check:
 
 - that nothing in the next unfinished part in plan order, or in the open block findings, is missing from the round without a reason ("next round" is not one);
-- that each claim in "Not this round" about an outside source (a comment, a ticket, a doc) matches that source;
-- that the round fits the remaining size budget.
+- that each claim in "Not this round" about an outside source (a comment, a ticket, a doc) matches that source.
 
 Return a list of problems, each with the item, the evidence and the fix you suggest, plus any question the user must answer. Say "no problems" if there are none. Change no files.

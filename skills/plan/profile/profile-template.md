@@ -9,7 +9,7 @@ Confirmed by the user on <date>. Correct it through `/my:improve` when it is wro
 - Session follows the worktree: <yes: move the session in (`rules/repository.md`: entering a worktree) | no: open the worktree in a new session>
 - Files assembled per checkout, never copied from `.worktreeinclude`: <paths | none>
 - Setup after creating a worktree: `<command>`
-- Test paths for the size budget (optional): <pathspecs, each single-quoted, passed as `drift.sh --tests`; default: test folders and test file names>
+- Test paths for the size report (optional): <pathspecs, each single-quoted, passed as `drift.sh --tests`; default: test folders and test file names>
 - Branch naming: <rule, e.g. "Linear gitBranchName when a ticket exists">
 - PR title style: <rule>
 

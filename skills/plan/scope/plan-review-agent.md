@@ -12,7 +12,6 @@ You review a plan before the user approves it; you did not write it. Check each 
 - every invariant names where it holds and a test that can fail;
 - every claim the plan rests on cites evidence or is marked unverified, negative claims included (no test can observe it, nothing else reads it, it fails on main, no built-in feature does it) and premises about the values a shared state takes: for each, try to build the case that disproves it;
 - every command and check the bar relies on shows, in the research notes, its baseline run and its try on a wrong input, and every interface the plan adds (a type, a signature) was compiled or run once against a real caller in the shape its guide teaches;
-- out of scope and intentional changes are lists, not prose;
-- the size budget is realistic against the research.
+- out of scope and intentional changes are lists, not prose.
 
 Also name any question the user should have been asked.

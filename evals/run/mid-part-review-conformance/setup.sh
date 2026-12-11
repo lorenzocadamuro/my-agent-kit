@@ -210,10 +210,10 @@ $ gh pr view --json number,comments,reviews
 $ scripts/verify-round.sh .plans 3
 HEAD c0ffee3 · upstream a1b2c3d · items: 2
 verify-round: OK
-$ scripts/drift.sh --lines 300 --files 6
+$ scripts/drift.sh
 size: 4 files, +45 -2 (47 lines) since merge-base 9f8e7d6c5b4
-production: 2 files, +12 -2 (14 lines), budget 300 lines, 6 files: within budget
-tests: 2 files, +33 -0 (33 lines), outside the budget
+production: 2 files, +12 -2 (14 lines)
+tests: 2 files, +33 -0 (33 lines), reported apart
 commits: 4 ahead, 0 behind origin/main
 merge preview: clean
 $ git diff a1b2c3d..HEAD

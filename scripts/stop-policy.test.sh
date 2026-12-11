@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests stop-policy.py, one row per rule of /my:run § Run (skills/plan/run/SKILL.md): the 9 stop
-# entries, the decision rule of 7.3.0 with hand-overs, the success definition, a gate answer, drift over budget and its answer,
+# entries, the decision rule of 7.3.0 with hand-overs, the success definition, a gate answer,
 # a lane merge conflict, a lane merge that failed otherwise, and a plain go. Each row encodes the 7.3.0 rule unchanged.
 # Usage: bash scripts/stop-policy.test.sh
 set -uo pipefail
@@ -19,7 +19,7 @@ row "failed verification" "stop: Verification failed" '{"verificationFailed": tr
 row "conflicts with main" "stop: Conflicts with main" '{"conflictsWithMain": true}'
 row "new PR comments not covered by the source" "stop: New PR comments (suggest Review comments)" '{"newComments": 2}'
 row "red CI known at round start" "stop: Red CI" '{"redCiAtStart": true}'
-row "anything to publish" "stop: To publish (draft PR question)" '{"toPublish": ["draft PR question"]}'
+row "anything to publish" "stop: To publish (reply to a review)" '{"toPublish": ["reply to a review"]}'
 row "the ready-for-review gate" "stop: Ready for review" '{"readyForReview": true}'
 row "5 consecutive rounds" "stop: Round cap" '{"consecutiveRounds": 5}'
 row "4 consecutive rounds go on" "go: round succeeded" '{"consecutiveRounds": 4}'
@@ -40,11 +40,9 @@ row "an other's-code decision never goes on through a hand-over" "stop: Decision
 row "a decision the user already answered does not stop" "go: round succeeded" '{"decisions": [{"kind": "K3", "flag": "boundary", "answered": true}]}'
 row "the decisions taken alone are printed on stop" "stop: Verification failed; decided alone (K5, flag none)" '{"verificationFailed": true, "decisions": [{"kind": "K5", "flag": "none"}]}'
 
-# A gate of a handed-over kind, and drift over budget of a handed-over kind, are decided alone.
+# A gate of a handed-over kind is decided alone.
 row "a gate of a handed-over kind goes on" "go: round succeeded; decided alone (handed over: K12)" '{"gate": {"name": "Size gate", "kind": "K12", "handedOver": true}}'
 row "a gate given as an object of a held kind stops" "stop: Size gate" '{"gate": {"name": "Size gate", "kind": "K12"}}'
-row "drift over budget of a handed-over kind goes on" "go: round succeeded; decided alone (handed over: K127)" '{"driftOverBudget": {"kind": "K127", "handedOver": true}}'
-row "drift over budget of a held kind stops" "stop: Drift over budget" '{"driftOverBudget": {"kind": "K127"}}'
 
 # The success definition: verification passed, the push done or disabled, no question open.
 row "an open question is no success" "stop: Open question" '{"openQuestions": 1}'
@@ -52,18 +50,12 @@ row "a disabled push still succeeds" "go: round succeeded" '{"pushDisabled": tru
 row "a rejected push stops even when pushing is off for the run" "stop: Push rejected" '{"pushRejected": true, "pushDisabled": true}'
 
 # After a gate answer, go on unless the answer ends the run.
-row "a gate answer goes on" "go: round succeeded" '{"gate": "Drift over budget", "gateAnswer": "go on"}'
+row "a gate answer goes on" "go: round succeeded" '{"gate": "Plan approval", "gateAnswer": "go on"}'
 row "a gate answer that ends the run" "stop: Run ended by the answer" '{"gate": "Plan approval", "gateAnswer": "end"}'
 row "an answered handed-over gate is not listed as decided alone" "go: round succeeded" '{"gate": {"name": "Size gate", "kind": "K12", "handedOver": true}, "gateAnswer": "go on"}'
 
-# Drift over budget has its own answer: a gate answer does not clear it.
-row "a drift answer goes on" "go: round succeeded" '{"driftOverBudget": true, "driftAnswer": "go on"}'
-row "a drift answer that ends the run" "stop: Run ended by the answer" '{"driftOverBudget": true, "driftAnswer": "end"}'
-row "a gate answer alone leaves drift over budget" "stop: Drift over budget" '{"gate": "Plan approval", "gateAnswer": "go on", "driftOverBudget": true}'
-row "an answered handed-over drift is not listed as decided alone" "go: round succeeded" '{"driftOverBudget": {"kind": "K127", "handedOver": true}, "driftAnswer": "go on"}'
 
-# Drift over budget is step 2's gate; a lane merge conflict is the stop "conflicts".
-row "drift over budget" "stop: Drift over budget" '{"driftOverBudget": true}'
+# A lane merge conflict is the stop "conflicts".
 row "a lane merge conflict" "stop: Lane conflict" '{"laneConflict": true}'
 row "a lane merge that failed without a conflict" "stop: Executor stopped (lane merge failed)" '{"laneMergeFailed": true}'
 
@@ -78,7 +70,6 @@ expect_err() { printf '%s' "$2" | python3 "$script" - > /dev/null 2>&1; local rc
 expect_err "an unknown fact is refused" '{"verificationFaild": true}'
 expect_err "a fact of the wrong type is refused" '{"newComments": "two"}'
 expect_err "a gate answer other than go on or end is refused" '{"gateAnswer": "maybe"}'
-expect_err "a drift answer other than go on or end is refused" '{"driftAnswer": "maybe"}'
 expect_err "input that is not JSON is refused" 'stop'
 expect_err "an unknown flag is refused" '{"decisions": [{"kind": "K3", "flag": "bondary"}]}'
 expect_err "a gate object without a name is refused" '{"gate": {"kind": "K12", "handedOver": true}}'

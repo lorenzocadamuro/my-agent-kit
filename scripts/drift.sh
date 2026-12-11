@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# Reports how far a change has drifted: size versus budget, distance from origin/main, and a conflict preview.
-# The budgets count production code only; test changes are reported apart and never put a change over budget.
-# Usage: drift.sh [--lines N] [--files N] [--base REF] [--tests <pathspec>…] [-- <pathspec excludes, e.g. ':!**/generated/**'>]
+# Reports how far a change has drifted: its size (production code and tests apart), distance from origin/main,
+# and a conflict preview. It never fails on size: /my:run puts the production line in each round's report.
+# Usage: drift.sh [--base REF] [--tests <pathspec>…] [-- <pathspec excludes, e.g. ':!**/generated/**'>]
 #   --tests replaces the default test paths: test/tests/__tests__/spec/specs folders, and files named
 #   *_test.*, *.test.*, *.spec.*, test_*.*, *_spec.*, conftest.py.
 set -euo pipefail
 
-budget_lines=""; budget_files=""; base_ref="origin/main"; excludes=(); tests=()
+base_ref="origin/main"; excludes=(); tests=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --lines) budget_lines="$2"; shift 2 ;;
-    --files) budget_files="$2"; shift 2 ;;
     --base) base_ref="$2"; shift 2 ;;
     --tests) shift; while [[ $# -gt 0 && "$1" != --* ]]; do tests+=("$1"); shift; done ;;
     --) shift; excludes=("$@"); break ;;
@@ -46,16 +44,7 @@ behind="$(git rev-list --count HEAD.."$base_ref")"
 
 echo "size: $files files, +$added -$deleted ($lines lines) since merge-base ${base:0:11}"
 echo "production: $p_files files, +$p_added -$p_deleted ($p_lines lines)"
-echo "tests: $t_files files, +$t_added -$t_deleted ($t_lines lines), outside the budget"
-over=0
-if [[ -n "$budget_lines" ]]; then
-  echo "budget lines: $p_lines / $budget_lines (production)"
-  [[ "$p_lines" -gt "$budget_lines" ]] && over=1
-fi
-if [[ -n "$budget_files" ]]; then
-  echo "budget files: $p_files / $budget_files (production)"
-  [[ "$p_files" -gt "$budget_files" ]] && over=1
-fi
+echo "tests: $t_files files, +$t_added -$t_deleted ($t_lines lines), reported apart"
 echo "commits: $ahead ahead, $behind behind $base_ref"
 
 if [[ "$behind" -gt 0 ]]; then
@@ -66,5 +55,3 @@ if [[ "$behind" -gt 0 ]]; then
     echo "$conflicts" | tail -n +2 | sed '/^$/,$d' | sed 's/^/  /'
   fi
 fi
-
-[[ "$over" -eq 1 ]] && echo "DRIFT: over budget" || echo "drift: within budget"

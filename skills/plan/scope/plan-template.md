@@ -55,10 +55,6 @@ Differences from today that this change means to make, for everyone or behind th
 | ---- | ----------- | ------ |
 | <item> | <reason> | <ticket, or "none: accepted (D<n> or A<n>), <reason>"> |
 
-## Size budget [M+]
-
-Budget: ~<N> changed production lines, <N> files; tests ~<N> lines, reported apart. Split trigger: <condition, on production code>.
-
 ## People [M+]
 
 | Person / team | Role (reviewer, code owner) | What they are building next that touches this |

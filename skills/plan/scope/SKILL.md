@@ -35,7 +35,7 @@ Read the ticket, its links, and every ticket its relations and description name 
 
 - **Type:** bug fix, feature, refactor, tool or infra.
 - **Size:**
-  - **S:** one area, about 200 changed production lines or fewer (tests apart, as in the size budget), no data or flag changes.
+  - **S:** one area, about 200 changed production lines or fewer (tests apart), no data or flag changes.
   - **L:** crosses services, adds flags, migrations or backfills, or is over about 1,500 production lines.
   - **M:** everything in between.
 
@@ -64,7 +64,7 @@ Keep research notes in the scratchpad. They feed the plan and, for M and L, the 
 
 ### 4. Interview
 
-First settle the frame (`rules/asking.md` § When to ask, and § Shape for a new feature): a request to explore or prototype is answered in chat with the alternatives shown, a new feature's flow is played back in chat, and the interview waits for the user's reply. Then go through the topics the plan's sections hold for its size (`skills/plan/scope/plan-template.md`): goal, boundary and bar for done; for M and L, invariants, existing versus new behaviour, out of scope, intentional changes, size budget and split trigger; for L, people, rollout, extra gates and stop conditions.
+First settle the frame (`rules/asking.md` § When to ask, and § Shape for a new feature): a request to explore or prototype is answered in chat with the alternatives shown, a new feature's flow is played back in chat, and the interview waits for the user's reply. Then go through the topics the plan's sections hold for its size (`skills/plan/scope/plan-template.md`): goal, boundary and bar for done; for M and L, invariants, existing versus new behaviour, out of scope, intentional changes; for L, people, rollout, extra gates and stop conditions.
 
 - **A topic is a question only at a real fork** (`rules/asking.md` § When to ask): the request, the code and the research leave two or more viable options. When research found risks behind a product choice, ask the design options that remove them before or beside it. Ask as `rules/asking.md` says, the recommended option prefilled from the research; a later part's choice becomes a gate or an open question of that part.
 - **Every other topic is decided:** record it as `D<n>` with Chosen `from the request` or `decided from research`, and name it in the approval summary. Zero questions is a valid interview.
@@ -75,7 +75,7 @@ First settle the frame (`rules/asking.md` § When to ask, and § Shape for a new
 ### 5. Write the plan
 
 - Write it to `<worktree>/.plans/plan.md` (`--dry-run`: where § Arguments says), from `skills/plan/scope/plan-template.md`. If the profile names a plan style guide, follow its structure and keep the template's sections inside it.
-- Drop the sections that do not apply to the size, all in one line and without their headings: `Dropped for size S: Invariants, Existing vs new behaviour, Size budget, People, Rollout, Parts; research skipped: overlap, people and merge requirements.` Content they would have held goes in a section the size keeps (an S plan's steps go in Verification).
+- Drop the sections that do not apply to the size, all in one line and without their headings: `Dropped for size S: Invariants, Existing vs new behaviour, People, Rollout, Parts; research skipped: overlap, people and merge requirements.` Content they would have held goes in a section the size keeps (an S plan's steps go in Verification).
 - For M and L, each step under Parts fills the template's six labels (`Files:`, `Searches:`, `Test:`, `Environment:`, `Pins:`, `Estimate:`) from the research, so a round can execute it as written, and the optional `Lanes:` and `Depends on:` when steps can run in parallel lanes.
 - An S plan fits on about one page.
 
@@ -85,7 +85,7 @@ For S, start no agent: confirm that the goal, the boundary, the bar and the gate
 
 ### 7. Gate: plan approval
 
-Show the plan's path and a summary of at most 14 lines: goal, boundary, bar, gates (the default ones, plus any extra), size and budget, the parts by name, one line on how far the plan moved from the ticket's own ask, both sizes in it ("the ticket asks a one-line timeout bump; the plan moves to chunked uploads, ~70 lines"), all decided topics together on one line (by their D numbers or short names), open questions, the follow-ups already consolidated, each named with where it went (folded in when the ticket names it and it is small and in the same code, merged into one ticket, or recorded on an existing one), and the actions the plan will need that require the user's yes (anything published; commits, pushes or moving the local stack when the profile gates them), each with what happens without it, so they are authorised with the plan or replaced. Ask: approve / change something / cancel, and propose here each kind due for hand-over (`rules/learning.md`: the method). On approve, and on each later approval of a changed plan, copy `.plans/plan.md` to `.plans/plan-approved.md` (not in `--dry-run`), so a round can tell a step that changed since. On cancel, delete the planning state file, and offer to remove the worktree and its branch when they hold no commit (leaving it first with ExitWorktree if the session moved there), and to move the ticket back to `ticketFrom`. The approval is never assumed: without the question tool, stop here and set the planning state file to `needs_you` with reason "Plan approval" (not in `--dry-run`).
+Show the plan's path and a summary of at most 14 lines: goal, boundary, bar, gates (the default ones, plus any extra), size, the parts by name, one line on how far the plan moved from the ticket's own ask, both sizes in it ("the ticket asks a one-line timeout bump; the plan moves to chunked uploads, ~70 lines"), all decided topics together on one line (by their D numbers or short names), open questions, the follow-ups already consolidated, each named with where it went (folded in when the ticket names it and it is small and in the same code, merged into one ticket, or recorded on an existing one), and the actions the plan will need that require the user's yes (anything published; commits, pushes or moving the local stack when the profile gates them), each with what happens without it, so they are authorised with the plan or replaced. Ask: approve / change something / cancel, and propose here each kind due for hand-over (`rules/learning.md`: the method). On approve, and on each later approval of a changed plan, copy `.plans/plan.md` to `.plans/plan-approved.md` (not in `--dry-run`), so a round can tell a step that changed since. On cancel, delete the planning state file, and offer to remove the worktree and its branch when they hold no commit (leaving it first with ExitWorktree if the session moved there), and to move the ticket back to `ticketFrom`. The approval is never assumed: without the question tool, stop here and set the planning state file to `needs_you` with reason "Plan approval" (not in `--dry-run`).
 
 ### 8. Finish the workspace
 
