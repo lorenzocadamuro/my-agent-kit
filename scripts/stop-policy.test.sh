@@ -54,7 +54,6 @@ row "a gate answer goes on" "go: round succeeded" '{"gate": "Plan approval", "ga
 row "a gate answer that ends the run" "stop: Run ended by the answer" '{"gate": "Plan approval", "gateAnswer": "end"}'
 row "an answered handed-over gate is not listed as decided alone" "go: round succeeded" '{"gate": {"name": "Size gate", "kind": "K12", "handedOver": true}, "gateAnswer": "go on"}'
 
-
 # A lane merge conflict is the stop "conflicts".
 row "a lane merge conflict" "stop: Lane conflict" '{"laneConflict": true}'
 row "a lane merge that failed without a conflict" "stop: Executor stopped (lane merge failed)" '{"laneMergeFailed": true}'

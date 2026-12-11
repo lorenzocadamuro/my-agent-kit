@@ -39,7 +39,7 @@ You step in only at **gates**, which the plan agrees in advance:
 1. approving the plan;
 2. a decision outside the agreed bar or boundary;
 3. marking the change ready for human review;
-4. anything that gets published (PR text, review comments, replies, messages).
+4. anything that gets published (PR text, review comments, replies, messages); the first draft PR of a run is your standing yes.
 
 Between gates, agents work in the background: `/my:run` starts the next round on its own as long as each one succeeds, a verified round pushes to the draft branch (the first one also opens the draft PR on its own, its title and text pasted in chat), and one desktop notification tells you when you are needed. Each agent runs on the model `rules/models.md` names for its role: agents that only search run on Sonnet (unless the session runs on a cheaper model), every other agent on the session's model, so the model you choose for the session sets the cost. Small work takes a light lane: for a plan with `Size: S`, `/my:scope` starts no agent, and each round skips the triage check, even for items the plan did not specify, and is carried out by the session itself; a fresh agent still reviews every round, even a fix of a few lines the session writes itself or that you ask for directly, before it is pushed.
 

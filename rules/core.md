@@ -17,7 +17,7 @@ These principles serve [CONSTITUTION.md](../CONSTITUTION.md). Where they disagre
   - plan approval;
   - any decision outside the bar or the boundary;
   - marking a change ready for human review;
-  - anything published: PR text, review comments, replies, messages, ticket changes beyond the agreed ones.
+  - anything published: PR text (except the first draft PR of `/my:run` step 8, the user's standing yes), review comments, replies, messages, ticket changes beyond the agreed ones.
 - **Between gates, agents work alone.** No relaying messages between sessions, no babysitting.
 - **Pushing to a draft branch is not a gate.** A round that passed verification pushes on its own, so CI and backup happen early. A user can turn this off per run. In the kit's own repository (the one behind `${CLAUDE_PLUGIN_ROOT}`), work branches are pushed too, but a push that would move its `main` or a tag waits for the release gate (the full diff and the user's yes), whatever branch the work is on; every plugin of the repository whose files changed gets a version bump, and after the push its installed copies are updated and checked (`/my:improve` § Run, Ship).
 - **Chores never land on the user.** Restarting services, cleaning containers and rerunning suites belong to the agent doing the work.

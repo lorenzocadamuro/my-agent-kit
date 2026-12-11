@@ -45,7 +45,7 @@ At the end of a round or a run, set `state`: `done` when the bar is met and the 
 
 - A linked worktree on the change's branch, or what the profile names instead (`rules/repository.md`: always in a worktree), with a clean tree.
 - Record HEAD, and whether it equals its upstream.
-- Run `${CLAUDE_PLUGIN_ROOT}/scripts/drift.sh`, with `--tests <pathspecs>` when the profile names test paths: it prints the change's size (production code and tests apart), its distance from main and a conflict preview. The size goes in the round's line (step 9) and stops nothing.
+- Run `${CLAUDE_PLUGIN_ROOT}/scripts/drift.sh`, with `--tests <pathspecs>` when the profile names test paths: it prints the change's size (production code and tests apart), its distance from main and a conflict preview. It stops nothing.
 - **If main moved and the preview shows conflicts,** ask whether to run `/my:sync` first; on the user's yes, start it (`rules/core.md` § Starting another kit skill).
 
 ### 3. Triage
@@ -111,11 +111,11 @@ When the round's verification needs a manual check in the browser, follow the pr
 ### 8. Push
 
 - If verification passed, step 7's review ran, and `--no-push` is not set, run `git push`, fast-forward only.
-- **No PR yet:** the first push that passed these checks opens a **draft** PR on its own: the user's standing yes, because a draft only starts CI and shares the branch, and only the user marks it ready. Build its body with the profile's PR description tool when there is one, open the PR, and paste its link, title and text in chat. A repository whose profile says it has no PR flow gets the push only, and `--no-push` opens none. A later round leaves the text as it is: updating it is the ready-for-review gate's question (step 10).
+- **No PR yet:** the first push that passed these checks opens a **draft** PR on its own: the user's standing yes, because a draft only starts CI and shares the branch, and only the user marks it ready. Build its body with the profile's PR description tool when there is one, open the PR, and paste its link, title and text in chat. When `gh` cannot open a PR (no PR host, no access), the push alone happens, and `--no-push` opens none. A later round leaves the text as it is: updating it is the ready-for-review gate's question (step 10).
 
 ### 9. Report
 
-One line, as § Run says, with the `production:` line of `drift.sh` run again at HEAD. The signals, the desktop notification and the full summary wait for the end of the run.
+One line, as § Run says, with the `production:` line of `drift.sh` run again at HEAD (the size since the merge-base). The signals, the desktop notification and the full summary wait for the end of the run.
 
 ### 10. Ready-for-review gate
 
