@@ -23,6 +23,12 @@ Four open notes are fixed at their cause: a run no longer stops for a draft PR o
 
 - `rules/learning.md` § The method: before a decision gets a new kind, the judgement of every kind is read and the closest joined; a decision joins a kind when the same judgement would recommend the same option for it. A kind is worded one level above its case, with no number, size, tool or file name. A match widens the judgement when the decision is wider, except for a `proposed` or `handed over` kind, which keeps its words. The `method.md` of this machine holds 175 kinds against the cap of 30; the change does not merge them, because merged kinds keep the lower count.
 
+### Smoke set
+
+Measured on the head of this release, one run per case (374 s). `text-unslopped` is noisy on its `no-praise-opener` grader and its text is untouched here: it passed 1 of 3 runs on this head's first run and two reruns, then 4 of 6 more; on the unchanged 8.5.0 text it passed 4 of 4, then 6 of 8. By the rerun rule it counts as failed in this release, its first on unchanged text. Another failure on unchanged text in the next release takes it out of the set (`evals/README.md`). `re-pitch-adds-premise` failed once and passed twice on rerun.
+
+Smoke set: 17 of 18, $10.93
+
 ### Evals
 
 - No new case. The scripts' own tests cover the size change (`drift.sh` fails the new test on 8.5.0, which prints budget lines); a small fixture reaches none of the other changes, so the fresh review checks their wording.
