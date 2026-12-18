@@ -109,7 +109,17 @@ expect "that refusal says what a lane id is" "$(has err 'one lowercase letter')"
 
 plan b '`src/telemetry.py`' A1 A1; round
 perl -pi -e 's/^- \[ \] Reject expired coupons/- [x] Reject expired coupons/' "$tmp/plan.md"
+perl -0pi -e 's/### 1\. Reject expired coupons in redeem\(\)\n\n- Ready from plan: yes \(Searches rerun at HEAD: 1\)\n\n//' "$tmp/round.md"
 expect "a dependency on a ticked step of another lane is accepted" "$(run) $(grep '^b:' "$tmp/out")" "0 b: 3"
+
+# The cross-lane check covers only the round's own steps: the shared step's own round, and a
+# round whose items depend on nothing outside their lane, pass while a later step still waits.
+plan b '`src/telemetry.py`' A1 A1; round
+perl -0pi -e 's/### 3\. Count rejections\n\n- Ready from plan: yes\n\n//' "$tmp/round.md"
+expect "a round without the waiting step is accepted" "$(run) $(head -1 "$tmp/out")" "0 lanes: 1"
+plan b '`src/telemetry.py`' A1 A1; round
+expect "a round with the waiting step is refused" "$(run)" "1"
+expect "that refusal names both steps" "$(has err 'B1 (lane b) depends on A1 (lane a)')" "yes"
 
 # A block fix with its own Lanes: line goes there; its files then count in that lane.
 plan b '`src/telemetry.py`' A1 none; round

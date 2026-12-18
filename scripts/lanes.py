@@ -8,8 +8,9 @@ lane `a`; its id is its part letter and position (`B2`), a bare position in a pl
 
 Refused (exit 1, the reasons on stderr): a lane id that is not one lowercase letter; with two or
 more lanes, a file (or a folder holding it) in two lanes, or an item with no files that is not
-check-only; a `Depends on:` naming a missing step, a step of another lane that is not ticked yet
-(a ticked one is a shared first step already done), or closing a cycle.
+check-only; a `Depends on:` naming a missing step, or closing a cycle, anywhere in the plan; a step of this
+round that depends on a step of another lane not ticked yet (a ticked one is done in an earlier
+round).
 Printed (exit 0): `lanes: <n>`, then one line per lane, `<id>: <item>, <item>`.
 Usage: lanes.py <round-N.md> <plan.md>
 """
@@ -117,10 +118,12 @@ def main(argv):
     by_id = {s["id"]: s for s in steps}
     errors = []
 
-    lanes = {}
+    lanes, round_steps = {}, []
     for it in items:
         lab = labels(it["body"])
         step = by_text.get(norm(it["title"]))
+        if step:
+            round_steps.append(step)
         lane = lane_id(lab.get("Lanes")) if lab.get("Lanes") else (step["lane"] if step else "a")
         files = paths(lab.get("Files")) or (step["files"] if step else set()) or paths(lab.get("Owning code point"))
         check_only = "check only" in lab.get("Change", "").lower()
@@ -152,8 +155,10 @@ def main(argv):
         for d in s["deps"]:
             if d not in by_id:
                 errors.append(f"{s['id']} depends on {d}, which is no step of the plan")
-            elif by_id[d]["lane"] != s["lane"] and not by_id[d]["done"]:
-                errors.append(f"{s['id']} (lane {s['lane']}) depends on {d} (lane {by_id[d]['lane']}): a step of another lane runs in an earlier round, as a shared first step")
+    for s in round_steps:
+        for d in s["deps"]:
+            if d in by_id and by_id[d]["lane"] != s["lane"] and not by_id[d]["done"]:
+                errors.append(f"{s['id']} (lane {s['lane']}) depends on {d} (lane {by_id[d]['lane']}): a step of another lane must be done in an earlier round")
     state = {}
     def visit(sid, trail):
         state[sid] = "open"

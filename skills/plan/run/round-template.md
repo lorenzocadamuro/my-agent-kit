@@ -29,7 +29,7 @@ The executor's rules hold (`${CLAUDE_PLUGIN_ROOT}/skills/plan/run/executor-agent
 ### <k>. <a ready step, its bullet line as the plan writes it>
 
 - Ready from plan: yes (Searches rerun at HEAD: <counts>)
-- <its six labels, and its `Lanes:`, `Depends on:` and `Role:` when it has them, copied from the plan as written>
+- <its six labels, and its `Lanes:`, `Depends on:`, `Role:` and `Change:` when it has them, copied from the plan as written>
 - Stop if: <condition>
 
 ## Not this round

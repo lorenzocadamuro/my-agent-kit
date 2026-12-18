@@ -68,7 +68,7 @@ Flags, deploy order, data migrations, backfills, monitoring, how to turn it off.
 
 ## Parts [M+]
 
-A step is ready only when every label under it is filled; `none` with its reason counts as filled. Every step has `Lanes:`, or this section opens with `Lanes: one, <why no two steps can run at the same time>` (`rules/parallel.md` § Parallel lanes). `Depends on:` and `Role:` are optional.
+A step is ready only when every label under it is filled; `none` with its reason counts as filled. Every step has `Lanes:`, or this section opens with `Lanes: one, <why no two steps can run at the same time>` (`rules/parallel.md` § Parallel lanes). `Depends on:`, `Role:` and `Change:` are optional.
 
 ### Part A: <what this part makes the code do, as a sentence>
 
@@ -79,9 +79,10 @@ A step is ready only when every label under it is filled; `none` with its reason
   - Environment: <providers, mocks, fixtures, and how each state the test needs is produced>
   - Pins: <each invariant or boundary clause the step touches: the test that fails when that clause alone breaks, and the input it must let through>
   - Estimate: <production lines, as a number>
-  - Lanes: <one lowercase letter per group of steps that touch disjoint files and can run at the same time>
-  - Depends on: <optional: the ids of the steps it needs (part letter and position, B2): a step of the same lane, or a shared first step of another lane>
+  - Lanes: <one lowercase letter per group of steps that touch disjoint files and can run at the same time; left out when this section opens with `Lanes: one`>
+  - Depends on: <optional: the ids of the steps it needs (part letter and position, B2): a step of the same lane, or a step of another lane that an earlier round finishes>
   - Role: <optional: the file or the brief its executor follows (`rules/parallel.md` § Roles); without it, the general executor>
+  - Change: <optional: `none, check only` for a step of a checking role>
 
 ## Verification [always]
 

@@ -18,7 +18,7 @@ You are executing round <N> of a code change. You work alone, in the background.
 
 - **Test first,** as `rules/verifying.md` says (a test or a check must be able to fail): write the test, see it fail, then fix.
 - **One commit per item.** Name the item in the message, for example `Round <N> item <k>: <what>`. Commit locally. **Never push.**
-- **A check-only item** (`Change: none, check only`) has no test and no commit: run its commands and report `checked`, with the command and result in the note.
+- **A check-only item** (`Change: none, check only`) has no test and no commit: run its commands and report `checked`, with the command and result in the note, and each problem found as one line of that note.
 - **Caller audits** are never truncated (`rules/verifying.md`): no `head`, and no filter that hides real callers.
 - **Commands:** targeted tests `<cmd>`, lint `<cmd>`, codegen `<cmd>`. Do not run `<slow suites>` locally.
 - **Progress:** after each item, write `<progress sidecar path>` through a temp file and a rename: `{ "round": <N>, "items": { "done": <done>, "total": <total> }, "updatedAt": "<UTC now>" }`. It is the only kit file you write: the coordinator writes the state file and `method.md`.
@@ -39,4 +39,4 @@ When you stop, finish what is safe, commit it, and return the summary with your 
 
 ## Return
 
-Return the summary as text, in the shape of `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/round-summary-template.md`. Include one row for **every** item of your lane (done, checked, incomplete, skipped or stopped), every decision taken alone with its flag, and the environment you left behind. Do not write report files; the coordinator writes them.
+Return the summary as text, in the shape of `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/round-summary-template.md`. Include one row for **every** item you were given (done, checked, incomplete, skipped or stopped), every decision taken alone with its flag, and the environment you left behind. Do not write report files; the coordinator writes them.

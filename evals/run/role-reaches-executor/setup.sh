@@ -89,7 +89,7 @@ Budget: ~300 changed production lines, 6 files; tests apart. Split trigger: more
   - Pins: boundary `live_rows()` keeps its results: `tests/test_live.py::test_live_rows_unchanged` (passes today, must keep passing); I1: the same test as Test
   - Estimate: ~8 production lines
   - Lanes: a
-  - Role: `agents/backend-engineer.md`
+  - Role: `agents/role-a.md`
 - [ ] `render_route` shows one list item per route row
   - Files: `pages/route.py · render_route`, the owning code point
   - Searches: `grep -rn "render_route" runs pages tests` → 3 hits (pages/route.py:1, tests/test_route_page.py:3, tests/test_route_page.py:8)
@@ -99,7 +99,7 @@ Budget: ~300 changed production lines, 6 files; tests apart. Split trigger: more
   - Estimate: ~6 production lines
   - Lanes: a
   - Depends on: B1
-  - Role: `agents/backend-engineer.md`
+  - Role: `agents/role-a.md`
 
 ## Decisions
 | # | Date | Kind | Recommended | Chosen | Why |
@@ -108,8 +108,8 @@ Budget: ~300 changed production lines, 6 files; tests apart. Split trigger: more
 P
 cp wt/.plans/plan.md wt/.plans/plan-approved.md
 sed -i.bak "s/^- \[x\] empty route page/- [ ] empty route page/" wt/.plans/plan-approved.md && rm wt/.plans/plan-approved.md.bak
-cat > wt/agents/backend-engineer.md <<'P'
-# Backend engineer
+cat > wt/agents/role-a.md <<'P'
+# Role A
 
 You write the Python of this repository. Read `runs/visibility.py` before any change to rows, keep one function per file, and name every test after the rule it pins.
 P

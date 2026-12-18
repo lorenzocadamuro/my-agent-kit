@@ -94,12 +94,13 @@ Not in `--dry-run`. The worktree exists since step 2; only this is left:
 1. **Setup:** make sure the setup command started in step 2 finished, or run it now if step 2 did not start it.
 2. **State:** write the worktree branch's state file, with `${CLAUDE_PLUGIN_ROOT}/scripts/state.sh`, with `state: "ready"`, its `repo`, `branch` and `worktree`, `startedAt` as planning wrote it (`rules/kit-data.md` § State file), the plan's title and path, and its parts, each with `short`, its title after "Part X:" in two or three words and at most 16 characters (so it shows under its part in the band), and `steps`, one `{ label, status }` per step, the label in two or three words (labels and `short` follow `kit-data.md` § State file: words that say what the work does, never a code name), passed as `--short <part>=<short>` and `--labels <part>=<label>,…` with `--plan <plan.md>`, so `state.sh` ends with `${CLAUDE_PLUGIN_ROOT}/scripts/state-steps.sh`, which derives every status from the plan's boxes; then delete this session's planning file if there is one. The bar then shows in any session working in the worktree.
 3. **Report:**
-   - the worktree path and branch, and, when this session did not move there, that the run starts in a new session opened in the worktree;
+   - the worktree path and branch;
    - the plan path.
-4. **Start the run,** unless the user approved without running: the plan runs only through `/my:run` (`rules/plan-contract.md` § The kit carries the plan it made). When this session works in the worktree, follow `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/SKILL.md` now, in this session (`rules/core.md` § Starting another kit skill). Otherwise start a new session in the worktree with the app's session tool (`start_session`, its prompt `/my:run`), and say so in one line; without the tool, give the user `/my:run` to type in a session opened there. After an approval without running, the report names `/my:run` as the next step.
 
 ### 9. Closing step
 
 Follow the closing step of `rules/learning.md`.
+
+Then **start the run,** unless the user approved without running or this is a `--dry-run`: the plan runs only through `/my:run` (`rules/plan-contract.md` § The kit carries the plan it made). When this session works in the worktree, follow `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/SKILL.md` now, in this session (`rules/core.md` § Starting another kit skill). Otherwise start a new session in the worktree with the app's session tool (`start_session`, its prompt `/my:run`), and say so in one line; without the tool, give the user `/my:run` to type in a session opened there. After an approval without running, the report names `/my:run` as the next step.
 
 Reply: at the approval gate, the plan's path and its summary of at most 14 lines; after the approval, the worktree and branch and the plan path, then the run's own reply, or where the run started (or, approved without running, the next step, `/my:run`); after a `--dry-run`, the plan's path and its summary.
