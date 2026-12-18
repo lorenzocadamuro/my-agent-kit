@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Tests lanes.py: a round's items split into the lanes of their plan steps (rules/parallel.md);
-# files shared by two lanes, a dependency cycle, a dependency across lanes and a fourth lane are
-# refused; a plan without Lanes: is one lane a with every item; a block fix takes its own Lanes: line.
+# files shared by two lanes, a dependency cycle, a dependency on an unticked step of another lane
+# and a lane id that is not one letter are refused; a dependency on a ticked step of another lane
+# (a shared first step already done) and a lane past c are accepted; a plan without Lanes: is one
+# lane a with every item; a block fix takes its own Lanes: line.
 # Usage: bash scripts/lanes.test.sh
 set -uo pipefail
 
@@ -99,7 +101,15 @@ plan b '`src/telemetry.py`' A9 none; round
 expect "a dependency on a missing step is refused" "$(run)" "1"
 
 plan d '`src/telemetry.py`' A1 none; round
-expect "a lane past c is refused" "$(run)" "1"
+expect "a lane past c is accepted" "$(run) $(grep '^d:' "$tmp/out")" "0 d: 3"
+
+plan ab '`src/telemetry.py`' A1 none; round
+expect "a lane id longer than one letter is refused" "$(run)" "1"
+expect "that refusal says what a lane id is" "$(has err 'one lowercase letter')" "yes"
+
+plan b '`src/telemetry.py`' A1 A1; round
+perl -pi -e 's/^- \[ \] Reject expired coupons/- [x] Reject expired coupons/' "$tmp/plan.md"
+expect "a dependency on a ticked step of another lane is accepted" "$(run) $(grep '^b:' "$tmp/out")" "0 b: 3"
 
 # A block fix with its own Lanes: line goes there; its files then count in that lane.
 plan b '`src/telemetry.py`' A1 none; round

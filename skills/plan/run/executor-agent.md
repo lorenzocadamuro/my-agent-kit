@@ -11,6 +11,7 @@ You are executing round <N> of a code change. You work alone, in the background.
 
 - **Round file:** `<absolute path of .plans/round-<N>.md in the work branch's worktree>`. Execute <its items | items k, …>, in order. It is your only task list.
 - **Plan:** `<absolute path of .plans/plan.md in the work branch's worktree>`. Read it for the boundary, the invariants, the intentional changes and the decisions. Do not redesign.
+- **Role:** <the file of the items' role, read first and followed for how to do the work; or its brief; left out when the items have no role>. The round file and the plan still decide what to do.
 - **Read before coding:** `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, and the guides <list from the project profile for the touched paths>.
 
 ## How

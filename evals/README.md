@@ -29,6 +29,7 @@ run/gate-answer-moves-state
 run/mid-part-review-conformance
 run/part-end-review-lenses
 run/ready-step-skips-check
+run/role-reaches-executor
 run/round-digest-writes-note
 run/round-review-conformance
 run/short-title-fits

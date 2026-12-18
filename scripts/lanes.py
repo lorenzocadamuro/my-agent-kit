@@ -6,15 +6,16 @@ the plan step whose bullet line its heading copies, else to lane `a`. Its files 
 line, else that step's, else its `Owning code point:` line. A plan step without `Lanes:` is in
 lane `a`; its id is its part letter and position (`B2`), a bare position in a plan without parts.
 
-Refused (exit 1, the reasons on stderr): a lane other than a, b or c; with two or more lanes, a
-file (or a folder holding it) in two lanes, or an item with no files that is not check-only; a
-`Depends on:` naming a missing step, a step of another lane, or closing a cycle.
+Refused (exit 1, the reasons on stderr): a lane id that is not one lowercase letter; with two or
+more lanes, a file (or a folder holding it) in two lanes, or an item with no files that is not
+check-only; a `Depends on:` naming a missing step, a step of another lane that is not ticked yet
+(a ticked one is a shared first step already done), or closing a cycle.
 Printed (exit 0): `lanes: <n>`, then one line per lane, `<id>: <item>, <item>`.
 Usage: lanes.py <round-N.md> <plan.md>
 """
 import os, re, sys
 
-LANES = ("a", "b", "c")
+LANES = tuple("abcdefghijklmnopqrstuvwxyz")
 
 
 def labels(body):
@@ -73,7 +74,7 @@ def read_plan(path):
                 continue
             key = letter or ""
             count[key] = count.get(key, 0) + 1
-            cur = {"id": f"{key}{count[key]}", "text": box.group(1), "body": []}
+            cur = {"id": f"{key}{count[key]}", "text": box.group(1), "body": [], "done": "[ ]" not in line[:6]}
             steps.append(cur)
         elif cur is not None:
             if line.strip() and not line.startswith((" ", "\t")):
@@ -127,10 +128,10 @@ def main(argv):
 
     for s in steps:
         if s["lane"] not in LANES:
-            errors.append(f"step {s['id']} is in lane {s['lane']}: lanes are a, b and c")
+            errors.append(f"step {s['id']} is in lane {s['lane']}: a lane id is one lowercase letter")
     for lane in lanes:
         if lane not in LANES:
-            errors.append(f"lane {lane}: lanes are a, b and c")
+            errors.append(f"lane {lane}: a lane id is one lowercase letter")
 
     if len(lanes) > 1:
         for lane, its in lanes.items():
@@ -151,8 +152,8 @@ def main(argv):
         for d in s["deps"]:
             if d not in by_id:
                 errors.append(f"{s['id']} depends on {d}, which is no step of the plan")
-            elif by_id[d]["lane"] != s["lane"]:
-                errors.append(f"{s['id']} (lane {s['lane']}) depends on {d} (lane {by_id[d]['lane']}): a step and the steps it depends on share a lane")
+            elif by_id[d]["lane"] != s["lane"] and not by_id[d]["done"]:
+                errors.append(f"{s['id']} (lane {s['lane']}) depends on {d} (lane {by_id[d]['lane']}): a step of another lane runs in an earlier round, as a shared first step")
     state = {}
     def visit(sid, trail):
         state[sid] = "open"

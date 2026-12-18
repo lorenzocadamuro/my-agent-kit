@@ -2,6 +2,18 @@
 
 All notable changes to this kit are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [8.7.0] - 2026-12-18
+
+Plans now split their work among agents by default, by lane and by role, and approving a plan starts its run. Minor: new behaviour. This is the first of three phases of the multi-agent note; waves of lanes and partial merges come next.
+
+### Plan (`scope`, `run`)
+
+- `scope` step 7 asks "approve and run / approve without running / change something / cancel" (`--dry-run` keeps its three options), and step 8 starts `/my:run` on the yes: in this session when it works in the worktree, otherwise in a new session opened there with the app's session tool. Approving no longer needs a second command.
+- `rules/parallel.md` § Parallel lanes: every step of an M or L plan carries `Lanes:`, or the Parts section says in one line why no two steps can run at the same time. The plan asks of each part which steps can run at the same time, which shared files stop them, and which small first step removes that stop. A shared first step runs in a round of its own, and the lanes start from its commit. Lane ids are any lowercase letter, and the run starts at most half the computer's cores at once, the others as lanes finish. The plan review fails a plan without lanes or a reason, and flags steps in one lane that could run apart.
+- `rules/parallel.md` § Roles (new): a step's `Role:` names the file or the brief its executor follows. Research reads the skills and instructions the work falls under; when one defines roles, the plan follows its roles, its checks and its order, and a checking role writes no code and is run by an agent that wrote none of the work. Without such a source, a role is only proposed at approval. The executor prompt gets a Role line, the round template copies the label, and a lane starts a new executor when the role changes. The kit names no skill and no role.
+- `scripts/lanes.py` accepts any one-letter lane, and a dependency on a step of another lane once that step is ticked; its test covers both, and a lane id longer than one letter.
+- New smoke case `run/role-reaches-executor`: a plan whose ready steps name a role file; the executor's prompt must name it.
+
 ## [8.6.0] - 2026-12-11
 
 Four open notes are fixed at their cause: a run no longer stops for a draft PR or for size, `/my:review` runs on its own up to one question, and a decision close to a known kind counts for it. Minor: new behaviour, and `scripts/drift.sh` loses its `--lines` and `--files` arguments.

@@ -4,12 +4,12 @@ description: "Build the plan for a code change with the user, before any code, i
 argument-hint: "<ticket id | url | description> [--adopt <branch|PR>] [--dry-run]"
 disable-model-invocation: true
 when: "\"/my:scope\", a ticket or a change to plan before any code (\"let's plan this ticket\"), re-scoping a PR that got out of hand (--adopt), or a plan written with nothing created (--dry-run)"
-reads: [rules/core.md, rules/plan-contract.md, rules/learning.md, rules/verifying.md, rules/worker.md, rules/repository.md, rules/kit-data.md, rules/asking.md, rules/reviewing.md, rules/models.md, skills/plan/scope/plan-template.md]
+reads: [rules/core.md, rules/plan-contract.md, rules/learning.md, rules/verifying.md, rules/worker.md, rules/repository.md, rules/kit-data.md, rules/asking.md, rules/reviewing.md, rules/models.md, rules/parallel.md, skills/plan/scope/plan-template.md]
 ---
 
 # /my:scope — the plan is the contract
 
-Read first: `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/plan-contract.md`, `${CLAUDE_PLUGIN_ROOT}/rules/learning.md`, `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, `${CLAUDE_PLUGIN_ROOT}/rules/worker.md`, `${CLAUDE_PLUGIN_ROOT}/rules/repository.md`, `${CLAUDE_PLUGIN_ROOT}/rules/kit-data.md`, `${CLAUDE_PLUGIN_ROOT}/rules/asking.md`, `${CLAUDE_PLUGIN_ROOT}/rules/reviewing.md`, `${CLAUDE_PLUGIN_ROOT}/rules/models.md` and `${CLAUDE_PLUGIN_ROOT}/skills/plan/scope/plan-template.md`.
+Read first: `${CLAUDE_PLUGIN_ROOT}/rules/core.md`, `${CLAUDE_PLUGIN_ROOT}/rules/plan-contract.md`, `${CLAUDE_PLUGIN_ROOT}/rules/learning.md`, `${CLAUDE_PLUGIN_ROOT}/rules/verifying.md`, `${CLAUDE_PLUGIN_ROOT}/rules/worker.md`, `${CLAUDE_PLUGIN_ROOT}/rules/repository.md`, `${CLAUDE_PLUGIN_ROOT}/rules/kit-data.md`, `${CLAUDE_PLUGIN_ROOT}/rules/asking.md`, `${CLAUDE_PLUGIN_ROOT}/rules/reviewing.md`, `${CLAUDE_PLUGIN_ROOT}/rules/models.md`, `${CLAUDE_PLUGIN_ROOT}/rules/parallel.md` and `${CLAUDE_PLUGIN_ROOT}/skills/plan/scope/plan-template.md`.
 
 ## Arguments
 
@@ -76,7 +76,7 @@ First settle the frame (`rules/asking.md` § When to ask, and § Shape for a new
 
 - Write it to `<worktree>/.plans/plan.md` (`--dry-run`: where § Arguments says), from `skills/plan/scope/plan-template.md`. If the profile names a plan style guide, follow its structure and keep the template's sections inside it.
 - Drop the sections that do not apply to the size, all in one line and without their headings: `Dropped for size S: Invariants, Existing vs new behaviour, People, Rollout, Parts; research skipped: overlap, people and merge requirements.` Content they would have held goes in a section the size keeps (an S plan's steps go in Verification).
-- For M and L, each step under Parts fills the template's six labels (`Files:`, `Searches:`, `Test:`, `Environment:`, `Pins:`, `Estimate:`) from the research, so a round can execute it as written, and the optional `Lanes:` and `Depends on:` when steps can run in parallel lanes.
+- For M and L, each step under Parts fills the template's six labels (`Files:`, `Searches:`, `Test:`, `Environment:`, `Pins:`, `Estimate:`) from the research, so a round can execute it as written, then `Lanes:`, `Depends on:` and `Role:` as `${CLAUDE_PLUGIN_ROOT}/rules/parallel.md` says (§ Parallel lanes and § Roles).
 - An S plan fits on about one page.
 
 ### 6. Independent review
@@ -85,7 +85,7 @@ For S, start no agent: confirm that the goal, the boundary, the bar and the gate
 
 ### 7. Gate: plan approval
 
-Show the plan's path and a summary of at most 14 lines: goal, boundary, bar, gates (the default ones, plus any extra), size, the parts by name, one line on how far the plan moved from the ticket's own ask, both sizes in it ("the ticket asks a one-line timeout bump; the plan moves to chunked uploads, ~70 lines"), all decided topics together on one line (by their D numbers or short names), open questions, the follow-ups already consolidated, each named with where it went (folded in when the ticket names it and it is small and in the same code, merged into one ticket, or recorded on an existing one), and the actions the plan will need that require the user's yes (anything published; commits, pushes or moving the local stack when the profile gates them), each with what happens without it, so they are authorised with the plan or replaced. Ask: approve / change something / cancel, and propose here each kind due for hand-over (`rules/learning.md`: the method). On approve, and on each later approval of a changed plan, copy `.plans/plan.md` to `.plans/plan-approved.md` (not in `--dry-run`), so a round can tell a step that changed since. On cancel, delete the planning state file, and offer to remove the worktree and its branch when they hold no commit (leaving it first with ExitWorktree if the session moved there), and to move the ticket back to `ticketFrom`. The approval is never assumed: without the question tool, stop here and set the planning state file to `needs_you` with reason "Plan approval" (not in `--dry-run`).
+Show the plan's path and a summary of at most 14 lines: goal, boundary, bar, gates (the default ones, plus any extra), size, the parts by name, one line on the lanes and the steps' roles (or why the steps cannot split), one line on how far the plan moved from the ticket's own ask, both sizes in it ("the ticket asks a one-line timeout bump; the plan moves to chunked uploads, ~70 lines"), all decided topics together on one line (by their D numbers or short names), open questions, the follow-ups already consolidated, each named with where it went (folded in when the ticket names it and it is small and in the same code, merged into one ticket, or recorded on an existing one), and the actions the plan will need that require the user's yes (anything published; commits, pushes or moving the local stack when the profile gates them), each with what happens without it, so they are authorised with the plan or replaced. Ask: approve and run / approve without running / change something / cancel; the question says that approving starts the run, so the work goes on without a second command (in `--dry-run`, which never runs: approve / change something / cancel). Propose here each kind due for hand-over (`rules/learning.md`: the method). On approve, and on each later approval of a changed plan, copy `.plans/plan.md` to `.plans/plan-approved.md` (not in `--dry-run`), so a round can tell a step that changed since. On cancel, delete the planning state file, and offer to remove the worktree and its branch when they hold no commit (leaving it first with ExitWorktree if the session moved there), and to move the ticket back to `ticketFrom`. The approval is never assumed: without the question tool, stop here and set the planning state file to `needs_you` with reason "Plan approval" (not in `--dry-run`).
 
 ### 8. Finish the workspace
 
@@ -95,11 +95,11 @@ Not in `--dry-run`. The worktree exists since step 2; only this is left:
 2. **State:** write the worktree branch's state file, with `${CLAUDE_PLUGIN_ROOT}/scripts/state.sh`, with `state: "ready"`, its `repo`, `branch` and `worktree`, `startedAt` as planning wrote it (`rules/kit-data.md` § State file), the plan's title and path, and its parts, each with `short`, its title after "Part X:" in two or three words and at most 16 characters (so it shows under its part in the band), and `steps`, one `{ label, status }` per step, the label in two or three words (labels and `short` follow `kit-data.md` § State file: words that say what the work does, never a code name), passed as `--short <part>=<short>` and `--labels <part>=<label>,…` with `--plan <plan.md>`, so `state.sh` ends with `${CLAUDE_PLUGIN_ROOT}/scripts/state-steps.sh`, which derives every status from the plan's boxes; then delete this session's planning file if there is one. The bar then shows in any session working in the worktree.
 3. **Report:**
    - the worktree path and branch, and, when this session did not move there, that the run starts in a new session opened in the worktree;
-   - the plan path;
-   - the next step: `/my:run` (`rules/plan-contract.md` § The kit carries the plan it made).
+   - the plan path.
+4. **Start the run,** unless the user approved without running: the plan runs only through `/my:run` (`rules/plan-contract.md` § The kit carries the plan it made). When this session works in the worktree, follow `${CLAUDE_PLUGIN_ROOT}/skills/plan/run/SKILL.md` now, in this session (`rules/core.md` § Starting another kit skill). Otherwise start a new session in the worktree with the app's session tool (`start_session`, its prompt `/my:run`), and say so in one line; without the tool, give the user `/my:run` to type in a session opened there. After an approval without running, the report names `/my:run` as the next step.
 
 ### 9. Closing step
 
 Follow the closing step of `rules/learning.md`.
 
-Reply: at the approval gate, the plan's path and its summary of at most 14 lines; after the approval, the worktree and branch, the plan path and the next step, `/my:run`; after a `--dry-run`, the plan's path and its summary.
+Reply: at the approval gate, the plan's path and its summary of at most 14 lines; after the approval, the worktree and branch and the plan path, then the run's own reply, or where the run started (or, approved without running, the next step, `/my:run`); after a `--dry-run`, the plan's path and its summary.
