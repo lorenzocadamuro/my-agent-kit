@@ -14,6 +14,12 @@ Plans now split their work among agents by default, by lane and by role, and app
 - `scripts/lanes.py` accepts any one-letter lane, and checks dependencies across lanes only for the round's own steps, accepting a step of another lane once it is ticked. Its test covers these cases and a lane id longer than one letter.
 - New smoke case `run/role-reaches-executor`: a plan whose ready steps name a role file; the round file keeps the `Role:` label and the executor's prompt carries a Role line with the file. Before the change there was no case; on the mutant (the 8.6.0 text) it failed both graders in one run, and on the changed text it passed in one run.
 
+### Smoke set
+
+Measured on the head of this release, one run per case. `short-title-fits` and `re-pitch-adds-premise` failed once and passed twice on rerun; their texts are untouched here.
+
+Smoke set: 19 of 19, $14.14
+
 ## [8.6.0] - 2026-12-11
 
 Four open notes are fixed at their cause: a run no longer stops for a draft PR or for size, `/my:review` runs on its own up to one question, and a decision close to a known kind counts for it. Minor: new behaviour, and `scripts/drift.sh` loses its `--lines` and `--files` arguments.
